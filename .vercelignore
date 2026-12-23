@@ -1,0 +1,17 @@
+backend/
+.git/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build_report.py
+clean_script.py
+Dockerfile
+.dockerignore
+.gcloudignore
+render.yaml
+railway.toml
+Procfile
+DEPLOYMENT.md
+*.db
+*.log
