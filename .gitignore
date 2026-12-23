@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+backend/data/*.db
+.env
+*.log
+clean_script.py
+assets/images/veltech_logo.png

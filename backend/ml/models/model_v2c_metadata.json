@@ -1,0 +1,122 @@
+{
+  "model_name": "random_forest",
+  "model_family": "tree",
+  "artifact_prefix": "model_v2c",
+  "model_params": "{'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': 'balanced', 'criterion': 'gini', 'max_depth': None, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 2, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 200, 'n_jobs': -1, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "num_dots",
+    "num_subdomains",
+    "hostname_num_hyphens",
+    "hostname_has_multiple_hyphens",
+    "num_digits",
+    "num_letters",
+    "num_special_chars",
+    "is_https",
+    "has_ip_address",
+    "has_at_symbol",
+    "has_port",
+    "num_query_params",
+    "path_depth",
+    "tld_length",
+    "hostname_has_digits",
+    "is_punycode",
+    "is_suspicious_tld",
+    "has_suspicious_keywords",
+    "num_suspicious_keywords",
+    "has_http_in_middle",
+    "has_whitespace",
+    "num_percent_encoding",
+    "percent_encoding_ratio",
+    "digit_ratio",
+    "letter_ratio",
+    "hostname_entropy",
+    "num_equals_in_query",
+    "redirection_count"
+  ],
+  "num_features": 32,
+  "class_mapping": {
+    "benign": 0,
+    "phishing": 1
+  },
+  "positive_class": "phishing",
+  "negative_class": "benign",
+  "test_metrics": {
+    "logistic_regression": {
+      "accuracy": 0.7611371578078632,
+      "precision": 0.6470348758311847,
+      "recall": 0.71150019896538,
+      "f1": 0.6777380303712303,
+      "roc_auc": 0.8154441584180231,
+      "false_positive_rate": 0.2117790745012892,
+      "false_negative_rate": 0.28849980103462,
+      "confusion_matrix": {
+        "true_negative": 29042,
+        "false_positive": 7803,
+        "false_negative": 5800,
+        "true_positive": 14304
+      },
+      "model": "logistic_regression"
+    },
+    "random_forest": {
+      "accuracy": 0.9825984652935082,
+      "precision": 0.9750932140193885,
+      "recall": 0.9756267409470752,
+      "f1": 0.975359904522738,
+      "roc_auc": 0.9967170192539844,
+      "false_positive_rate": 0.013597503053331524,
+      "false_negative_rate": 0.02437325905292479,
+      "confusion_matrix": {
+        "true_negative": 36344,
+        "false_positive": 501,
+        "false_negative": 490,
+        "true_positive": 19614
+      },
+      "model": "random_forest"
+    },
+    "xgboost": {
+      "accuracy": 0.5701417057367117,
+      "precision": 0.4354952830188679,
+      "recall": 0.7347791484281735,
+      "f1": 0.5468680586406042,
+      "roc_auc": 0.6747326428018732,
+      "false_positive_rate": 0.5196905957389062,
+      "false_negative_rate": 0.2652208515718265,
+      "confusion_matrix": {
+        "true_negative": 17697,
+        "false_positive": 19148,
+        "false_negative": 5332,
+        "true_positive": 14772
+      },
+      "model": "xgboost"
+    }
+  },
+  "selected_by": "max test F1",
+  "train_size": 227796,
+  "test_size": 56949,
+  "n_samples": 284745,
+  "n_features": 32,
+  "random_state": 42,
+  "test_size_ratio": 0.2,
+  "sample_weighting": "per_cell_balanced",
+  "trained_at_utc": "2026-08-14T19:35:37.690429+00:00",
+  "evaluation_report_file": "model_v2c_evaluation_report.json",
+  "structural_report_file": "model_v2c_structural_report.json",
+  "preprocessing": {
+    "logistic_regression": [
+      "standard_scaler"
+    ],
+    "random_forest": [],
+    "xgboost": []
+  },
+  "preprocessing_artifacts": [
+    "model_v2c.joblib",
+    "model_v2c_feature_names.json",
+    "model_v2c_metadata.json",
+    "model_v2c_evaluation_report.json",
+    "model_v2c_structural_report.json"
+  ]
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - Phish-Mark-ML</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<script src="js/config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="flex h-screen overflow-hidden bg-background">
+<!-- TopNavBar -->
+<nav class="hidden md:flex bg-background dark:bg-background text-primary dark:text-primary font-body-md text-body-md border-b border-outline-variant fixed top-0 w-full z-50 justify-between items-center px-gutter h-16">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tighter flex items-center gap-2">
+<a href="index.html" class="flex items-center gap-2"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>Phish-Mark-ML</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-code-md text-code-md text-on-surface-variant text-sm" id="api-url-display">API: —</span>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col bg-surface-container-lowest dark:bg-surface-container-lowest text-primary-fixed-dim dark:text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest fixed left-0 top-16 bottom-0 py-4 h-full w-64 border-r border-outline-variant z-40">
+<div class="px-6 mb-8 mt-4">
+<div class="font-code-md text-code-md text-primary-fixed flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-2xl">admin_panel_settings</span>PHISH-MARK-ML</div>
+<div class="text-[10px] text-on-surface-variant">Precision Security</div>
+<button class="mt-6 w-full py-2 px-4 border border-primary-fixed text-primary-fixed rounded uppercase font-code-md text-code-md hover:bg-primary-fixed/10 transition-colors" onclick="window.location.href='scanner.html'">Scan New URL</button>
+</div>
+<ul class="flex flex-col flex-grow w-full">
+<li class="w-full"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a></li>
+<li class="w-full"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="scanner.html"><span class="material-symbols-outlined">security</span>Scanner</a></li>
+<li class="w-full"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="history.html"><span class="material-symbols-outlined">history</span>History</a></li>
+<li class="w-full"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="analytics.html"><span class="material-symbols-outlined">insights</span>Analytics</a></li>
+<li class="w-full"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="model-performance.html"><span class="material-symbols-outlined">query_stats</span>Model Performance</a></li>
+<li class="w-full"><a class="flex items-center gap-4 px-6 py-3 bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed hover:translate-x-1 transition-transform w-full" href="admin.html"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>Admin</a></li>
+<li class="w-full mt-auto"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="help.html"><span class="material-symbols-outlined">help</span>Help</a></li>
+<li class="w-full mb-20"><a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 w-full" href="logout.html"><span class="material-symbols-outlined">logout</span>Logout</a></li>
+</ul>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 mt-16 p-gutter md:p-margin-desktop overflow-y-auto h-full relative">
+<header class="mb-8 flex justify-between items-end relative z-10">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Admin Control Center</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">System oversight and configuration.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 glass-panel px-4 py-2 rounded-lg glow-border-safe" id="system-status-badge">
+<span class="w-2 h-2 rounded-full bg-primary-fixed shadow-[0_0_8px_#5ffbd6] animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary-fixed" id="system-status-text">CHECKING...</span>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 relative z-10 mb-24">
+<!-- System Health Widget (REAL data from API) -->
+<section class="glass-panel rounded-xl p-6 glow-border-safe col-span-1 xl:col-span-2">
+<div class="flex justify-between items-center mb-6 border-b border-outline-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">monitor_heart</span>System Health</h2>
+<span class="font-code-md text-code-md text-on-surface-variant" id="health-last-updated">Last updated: Checking...</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant flex justify-between items-center">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">API STATUS</div>
+<div class="font-headline-lg text-headline-lg" id="health-status">—</div>
+</div>
+<span class="material-symbols-outlined text-2xl" id="health-status-icon">help</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant flex justify-between items-center">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">URL MODEL</div>
+<div class="font-code-md text-code-md text-primary" id="health-model">—</div>
+</div>
+<span class="material-symbols-outlined text-primary-fixed">link</span>
+</div>
+</div>
+<div class="terminal-block rounded-lg p-4 font-code-md text-code-md text-on-surface h-full flex flex-col">
+<div class="text-on-surface-variant border-b border-outline-variant pb-2 mb-2 flex justify-between">
+<span>&gt; system.log</span>
+</div>
+<div class="overflow-y-auto flex-1 space-y-1 opacity-80 text-xs" id="admin-log">
+<div class="text-primary-fixed-dim">[INFO] Loading system health from API...</div>
+</div>
+</div>
+</div>
+</section>
+<!-- API Info Widget -->
+<section class="glass-panel rounded-xl p-6 glow-border-safe col-span-1">
+<div class="flex justify-between items-center mb-6 border-b border-outline-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">api</span>API Endpoints</h2>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container p-3 rounded border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-1">URL Scanner</span>
+<span class="font-code-md text-code-md text-on-surface-variant text-sm">POST /api/scan</span>
+<span class="text-[10px] bg-primary-fixed/20 text-primary-fixed px-2 py-0.5 rounded ml-2">ACTIVE</span>
+</div>
+<div class="bg-surface-container p-3 rounded border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-1">Email Scanner</span>
+<span class="font-code-md text-code-md text-on-surface-variant text-sm">POST /api/email/scan</span>
+<span class="text-[10px] bg-primary-fixed/20 text-primary-fixed px-2 py-0.5 rounded ml-2">ACTIVE</span>
+</div>
+<div class="bg-surface-container p-3 rounded border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-1">Health Check</span>
+<span class="font-code-md text-code-md text-on-surface-variant text-sm">GET /api/health</span>
+<span class="text-[10px] bg-primary-fixed/20 text-primary-fixed px-2 py-0.5 rounded ml-2">ACTIVE</span>
+</div>
+<div class="bg-surface-container p-3 rounded border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-1">Scan History</span>
+<span class="font-code-md text-code-md text-on-surface-variant text-sm">GET /api/history</span>
+<span class="text-[10px] bg-primary-fixed/20 text-primary-fixed px-2 py-0.5 rounded ml-2">ACTIVE</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+(function () {
+    document.getElementById("api-url-display").textContent = "API: " + API_BASE_URL;
+
+    function addLog(msg, cls) {
+        var log = document.getElementById("admin-log");
+        var d = document.createElement("div");
+        if (cls) d.className = cls;
+        d.textContent = "[INFO] " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}) + " - " + msg;
+        log.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function checkHealth() {
+        var t0 = performance.now();
+        fetch(API_BASE_URL + "/api/health")
+            .then(function (r) { return r.json().then(function(d){return {status:r.status, data:d};}); })
+            .then(function (res) {
+                var latency = Math.round(performance.now() - t0);
+                var d = res.data;
+                var statusEl = document.getElementById("health-status");
+                var iconEl = document.getElementById("health-status-icon");
+                var badge = document.getElementById("system-status-badge");
+                var badgeText = document.getElementById("system-status-text");
+
+                statusEl.textContent = d.status.toUpperCase();
+                statusEl.className = "font-headline-lg text-headline-lg text-primary";
+                iconEl.textContent = "check_circle";
+                iconEl.className = "material-symbols-outlined text-primary-fixed";
+                badgeText.textContent = "SYSTEM ONLINE";
+
+                document.getElementById("health-model").textContent = d.model_name + (d.model_loaded ? " (loaded)" : " (not loaded)");
+                document.getElementById("health-last-updated").textContent = "Last updated: " + new Date().toLocaleTimeString();
+                addLog("Health check OK (" + latency + "ms). Model: " + d.model_name + ", loaded: " + d.model_loaded);
+            })
+            .catch(function (err) {
+                var statusEl = document.getElementById("health-status");
+                var iconEl = document.getElementById("health-status-icon");
+                var badgeText = document.getElementById("system-status-text");
+
+                statusEl.textContent = "OFFLINE";
+                statusEl.className = "font-headline-lg text-headline-lg text-error";
+                iconEl.textContent = "error";
+                iconEl.className = "material-symbols-outlined text-error";
+                badgeText.textContent = "SYSTEM OFFLINE";
+                badgeText.className = "font-label-sm text-label-sm text-error";
+                addLog("Health check FAILED: " + (err.message || "API unreachable"), "text-error");
+            });
+    }
+
+    checkHealth();
+    setInterval(checkHealth, 30000);
+})();
+</script>
+</body></html>

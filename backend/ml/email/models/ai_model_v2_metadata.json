@@ -1,0 +1,478 @@
+{
+  "model_type": "A_tfidf_lr",
+  "task": "ai_generation_detection_v2",
+  "normalization": "artifact_removed (URLs, emails, .research.invalid, dates, years)",
+  "n_linguistic_features": 30,
+  "linguistic_feature_names": [
+    "word_count",
+    "char_count",
+    "sentence_count",
+    "avg_sentence_length",
+    "avg_word_length",
+    "type_token_ratio",
+    "lexical_diversity_50",
+    "punctuation_ratio",
+    "exclamation_ratio",
+    "question_ratio",
+    "comma_ratio",
+    "semicolon_ratio",
+    "repeated_word_ratio",
+    "all_caps_word_ratio",
+    "function_word_ratio",
+    "vocabulary_richness",
+    "sentence_length_variance",
+    "burstiness",
+    "avg_paragraph_count",
+    "avg_paragraph_length",
+    "number_ratio",
+    "url_token_count",
+    "greeting_count",
+    "closing_count",
+    "first_person_ratio",
+    "second_person_ratio",
+    "third_person_ratio",
+    "passive_voice_ratio",
+    "avg_word_length_std",
+    "hapax_legomena_ratio"
+  ],
+  "selected_on": "validation_pr_auc",
+  "val_candidates": {
+    "A_tfidf_lr": {
+      "accuracy": 0.999,
+      "precision": 0.9684,
+      "recall": 1.0,
+      "f1": 0.984,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "fpr": 0.001,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 25418,
+        "fp": 26,
+        "fn": 0,
+        "tp": 797
+      }
+    },
+    "B_linguistic_lr": {
+      "accuracy": 0.9742,
+      "precision": 0.5407,
+      "recall": 1.0,
+      "f1": 0.7019,
+      "roc_auc": 0.994,
+      "pr_auc": 0.7218,
+      "fpr": 0.0266,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 24767,
+        "fp": 677,
+        "fn": 0,
+        "tp": 797
+      }
+    },
+    "C_combined_lr": {
+      "accuracy": 0.9973,
+      "precision": 0.9171,
+      "recall": 1.0,
+      "f1": 0.9568,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9978,
+      "fpr": 0.0028,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 25372,
+        "fp": 72,
+        "fn": 0,
+        "tp": 797
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9993,
+    "precision": 0.9767,
+    "recall": 1.0,
+    "f1": 0.9882,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "fpr": 0.0007,
+    "fnr": 0.0,
+    "confusion_matrix": {
+      "tn": 25425,
+      "fp": 19,
+      "fn": 0,
+      "tp": 797
+    }
+  },
+  "external_validation": {
+    "hc3": {
+      "accuracy": 0.607,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4855,
+      "pr_auc": 0.3727,
+      "fpr": 0.0,
+      "fnr": 1.0,
+      "confusion_matrix": {
+        "tn": 4092,
+        "fp": 0,
+        "fn": 2649,
+        "tp": 0
+      },
+      "n_samples": 6741
+    },
+    "zenodo": {
+      "accuracy": 0.6533,
+      "precision": 0.9415,
+      "recall": 0.3259,
+      "f1": 0.4842,
+      "roc_auc": 0.9434,
+      "pr_auc": 0.9202,
+      "fpr": 0.0202,
+      "fnr": 0.6741,
+      "confusion_matrix": {
+        "tn": 4899,
+        "fp": 101,
+        "fn": 3361,
+        "tp": 1625
+      },
+      "n_samples": 9986
+    },
+    "phishfuzzer": {
+      "accuracy": 0.205,
+      "precision": 0.9426,
+      "recall": 0.0772,
+      "f1": 0.1427,
+      "roc_auc": 0.7508,
+      "pr_auc": 0.9294,
+      "fpr": 0.0282,
+      "fnr": 0.9228,
+      "confusion_matrix": {
+        "tn": 3207,
+        "fp": 93,
+        "fn": 18272,
+        "tp": 1528
+      },
+      "n_samples": 23100
+    }
+  },
+  "ablation_external": {
+    "A_tfidf_lr": {
+      "hc3": {
+        "accuracy": 0.607,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.4855,
+        "pr_auc": 0.3727,
+        "fpr": 0.0,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "tn": 4092,
+          "fp": 0,
+          "fn": 2649,
+          "tp": 0
+        }
+      },
+      "zenodo": {
+        "accuracy": 0.6533,
+        "precision": 0.9415,
+        "recall": 0.3259,
+        "f1": 0.4842,
+        "roc_auc": 0.9434,
+        "pr_auc": 0.9202,
+        "fpr": 0.0202,
+        "fnr": 0.6741,
+        "confusion_matrix": {
+          "tn": 4899,
+          "fp": 101,
+          "fn": 3361,
+          "tp": 1625
+        }
+      },
+      "phishfuzzer": {
+        "accuracy": 0.205,
+        "precision": 0.9426,
+        "recall": 0.0772,
+        "f1": 0.1427,
+        "roc_auc": 0.7508,
+        "pr_auc": 0.9294,
+        "fpr": 0.0282,
+        "fnr": 0.9228,
+        "confusion_matrix": {
+          "tn": 3207,
+          "fp": 93,
+          "fn": 18272,
+          "tp": 1528
+        }
+      }
+    },
+    "B_linguistic_lr": {
+      "hc3": {
+        "accuracy": 0.5864,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.2756,
+        "pr_auc": 0.277,
+        "fpr": 0.034,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "tn": 3953,
+          "fp": 139,
+          "fn": 2649,
+          "tp": 0
+        }
+      },
+      "zenodo": {
+        "accuracy": 0.4596,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.516,
+        "pr_auc": 0.4528,
+        "fpr": 0.082,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "tn": 4590,
+          "fp": 410,
+          "fn": 4986,
+          "tp": 0
+        }
+      },
+      "phishfuzzer": {
+        "accuracy": 0.143,
+        "precision": 0.503,
+        "recall": 0.0171,
+        "f1": 0.033,
+        "roc_auc": 0.4978,
+        "pr_auc": 0.8217,
+        "fpr": 0.1012,
+        "fnr": 0.9829,
+        "confusion_matrix": {
+          "tn": 2966,
+          "fp": 334,
+          "fn": 19462,
+          "tp": 338
+        }
+      }
+    },
+    "C_combined_lr": {
+      "hc3": {
+        "accuracy": 0.6018,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.2802,
+        "pr_auc": 0.2782,
+        "fpr": 0.0086,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "tn": 4057,
+          "fp": 35,
+          "fn": 2649,
+          "tp": 0
+        }
+      },
+      "zenodo": {
+        "accuracy": 0.4918,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.4459,
+        "pr_auc": 0.4232,
+        "fpr": 0.0178,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "tn": 4911,
+          "fp": 89,
+          "fn": 4986,
+          "tp": 0
+        }
+      },
+      "phishfuzzer": {
+        "accuracy": 0.1403,
+        "precision": 0.2836,
+        "recall": 0.0019,
+        "f1": 0.0038,
+        "roc_auc": 0.4625,
+        "pr_auc": 0.8097,
+        "fpr": 0.0291,
+        "fnr": 0.9981,
+        "confusion_matrix": {
+          "tn": 3204,
+          "fp": 96,
+          "fn": 19762,
+          "tp": 38
+        }
+      }
+    }
+  },
+  "top_features": [
+    {
+      "feature": "hi",
+      "coefficient": 11.103696,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "at url",
+      "coefficient": 10.702885,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "your",
+      "coefficient": 10.104697,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "account",
+      "coefficient": 7.940549,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "dear",
+      "coefficient": 7.887589,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "industries",
+      "coefficient": 6.623492,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "team",
+      "coefficient": 6.460592,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "hello",
+      "coefficient": 6.178438,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "package",
+      "coefficient": 6.043888,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "url if",
+      "coefficient": 5.99046,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "url the",
+      "coefficient": 5.795087,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "payment",
+      "coefficient": 5.187227,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "ord",
+      "coefficient": 5.0557,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "support",
+      "coefficient": 4.739408,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "security",
+      "coefficient": 4.716026,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "pierce",
+      "coefficient": 4.440928,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "device",
+      "coefficient": 4.199156,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "review",
+      "coefficient": 3.93929,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "joining",
+      "coefficient": 3.890108,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "hours",
+      "coefficient": 3.846293,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "amount",
+      "coefficient": 3.815315,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "routing",
+      "coefficient": 3.748199,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "please",
+      "coefficient": 3.707355,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "password",
+      "coefficient": 3.70333,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "ticket",
+      "coefficient": 3.689831,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "sensitive",
+      "coefficient": 3.625128,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "of",
+      "coefficient": -3.57687,
+      "direction": "human"
+    },
+    {
+      "feature": "updated",
+      "coefficient": 3.461675,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "need your",
+      "coefficient": 3.416003,
+      "direction": "ai_generated"
+    },
+    {
+      "feature": "review your",
+      "coefficient": 3.381374,
+      "direction": "ai_generated"
+    }
+  ],
+  "error_analysis": {
+    "fp_count": 19,
+    "fn_count": 0,
+    "fp_enron": 5,
+    "fn_enron": 0,
+    "fp_nazario": 14,
+    "fn_nazario": 0,
+    "fp_spamassassin": 0,
+    "fn_spamassassin": 0,
+    "fp_ai_generated": 0,
+    "fn_ai_generated": 0,
+    "fp_median_length": 524.0,
+    "fn_median_length": null,
+    "correct_median_length": 607.0
+  },
+  "class_weights": "balanced"
+}

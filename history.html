@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phish-Mark-ML - Scan History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="bg-background dark:bg-background text-primary dark:text-primary font-body-md text-body-md docked full-width top-0 border-b border-outline-variant flat no shadows fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16">
+<div class="flex items-center gap-4">
+<a href="index.html"><span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">Phish-Mark-ML</span></a>
+</div>
+<div class="flex-1 max-w-xl mx-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed text-on-surface pl-10 pr-4 py-2 font-code-md text-code-md placeholder-on-surface-variant transition-colors" placeholder="Search URLs, IPs, or Hashes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Security Analyst Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female cybersecurity analyst in a dark, high-tech server room environment. Cool blue lighting reflects subtly on her face. The style is hyper-realistic, conveying expertise and focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxl9_hojN1tyi25hGXSNvf9TlwdgtmehP94a68HutCeMALtuoR5aB0Ch9-d74ON8SrRF-nuIh6e1lzPhKGyhXUTbLxWGO1jfBLNfQMW48-Y6E8gaK-XYjyL4gjvw_m09SgK1iP-fjqGOiqG6C3rxKpDrzAMWDEjs6v-sYXGqfu2mfwZBCuaXbIQ7sg3D7X2fyopiCi-k44m204q8ziixtKJtXpwiTXwN09DHhOdWgPICvLhlJdK9eb"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-surface-container-lowest text-primary-fixed-dim dark:text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest docked left-0 h-full w-64 border-r border-outline-variant flat no shadows fixed left-0 top-16 bottom-0 flex flex-col py-4 z-40 hidden md:flex">
+<div class="px-4 mb-8 flex flex-col items-center">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary-fixed text-2xl">security</span>
+</div>
+<div class="font-code-md text-code-md text-primary-fixed text-center">PHISH-MARK-ML</div>
+<div class="text-[10px] text-on-surface-variant tracking-[0.2em] mt-1">Precision Security</div>
+<button class="mt-6 w-full py-2 border border-primary-fixed text-primary-fixed font-code-md hover:bg-primary-fixed/10 transition-colors uppercase flex items-center justify-center gap-2 relative overflow-hidden group" onclick="window.location.href='scanner.html'">
+<span class="material-symbols-outlined text-sm group-hover:rotate-90 transition-transform">add</span>
+                Scan New URL
+            </button>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="dashboard.html">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="scanner.html">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span>URL Scanner</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed transition-all duration-200 hover:translate-x-1" href="history.html">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="analytics.html">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="model-performance.html">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>Model Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="admin.html">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="help.html">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span>Help</span>
+</a>
+</nav>
+<div class="px-2 mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="logout.html">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-0 md:ml-64 pt-16 h-screen overflow-hidden flex flex-col bg-surface-dim">
+<!-- Header & Filters -->
+<header class="px-gutter py-6 border-b border-outline-variant bg-surface-container-lowest shrink-0">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Scan History</h1>
+<p class="font-code-md text-code-md text-on-surface-variant mt-1" id="history-count">Loading history...</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm uppercase hover:bg-surface-variant flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span> Export CSV
+                    </button>
+<button class="px-4 py-2 bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm uppercase hover:bg-surface-variant flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span> Filter
+                    </button>
+</div>
+</div>
+<!-- Advanced Filter Bar -->
+<div class="glass-panel p-4 rounded flex flex-wrap gap-4 items-end">
+<div class="flex-1 min-w-[200px]">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Date Range</label>
+<div class="relative">
+<input class="w-full bg-surface-container border border-outline-variant rounded text-on-surface py-2 pl-3 pr-10 font-code-md text-code-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed" type="text" value="Oct 01, 2024 - Oct 24, 2024"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">calendar_today</span>
+</div>
+</div>
+<div class="w-full md:w-auto">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Verdict</label>
+<select class="w-full md:w-48 bg-surface-container border border-outline-variant rounded text-on-surface py-2 px-3 font-code-md text-code-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed appearance-none">
+<option>All Verdicts</option>
+<option>Phishing</option>
+<option>Suspicious</option>
+<option>Safe</option>
+</select>
+</div>
+<div class="w-full md:w-auto">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Confidence</label>
+<select class="w-full md:w-48 bg-surface-container border border-outline-variant rounded text-on-surface py-2 px-3 font-code-md text-code-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed appearance-none">
+<option>&gt; 90% (High)</option>
+<option>&gt; 70% (Medium)</option>
+<option>All Levels</option>
+</select>
+</div>
+</div>
+</header>
+<!-- Data Table Container -->
+<div class="flex-1 overflow-auto p-gutter relative">
+<div class="glass-panel rounded w-full overflow-x-auto" id="history-table">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container/50">
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 bg-surface-container/90 backdrop-blur z-10 w-48">Timestamp (UTC)</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 bg-surface-container/90 backdrop-blur z-10">Target URL</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 bg-surface-container/90 backdrop-blur z-10 w-32 text-center">Verdict</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 bg-surface-container/90 backdrop-blur z-10 w-32">Confidence</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 bg-surface-container/90 backdrop-blur z-10 w-40">Analyst</th>
+<th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider sticky top-0 bg-surface-container/90 backdrop-blur z-10 w-16"></th>
+</tr>
+</thead>
+<tbody class="font-code-md text-code-md" id="history-body">
+<!-- Loading row (replaced when data arrives) -->
+<tr id="history-loading-row">
+<td colspan="6" class="px-4 py-8 text-center text-on-surface-variant font-code-md">Loading history from database...</td>
+</tr>
+<!-- Row template (hidden; cloned once per scan record) -->
+<tr class="border-b border-outline-variant/50 table-row-hover threat-safe group" id="history-row-template" style="display: none;">
+<td class="px-4 py-3 text-on-surface-variant" data-part="time">—</td>
+<td class="px-4 py-3 text-on-surface truncate max-w-md" title="" data-part="url">—</td>
+<td class="px-4 py-3 text-center">
+<span class="inline-block px-2 py-1 bg-primary-container/10 text-primary-fixed-dim border border-primary-fixed-dim/30 rounded text-[10px] uppercase font-bold tracking-widest w-full" data-part="verdict">[SAFE]</span>
+</td>
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-dim h-full" data-part="bar" style="width: 12%"></div>
+</div>
+<span class="text-primary-fixed-dim text-xs w-8 text-right" data-part="confidence">12%</span>
+</div>
+</td>
+<td class="px-4 py-3 text-on-surface-variant" data-part="model">System (Auto)</td>
+<td class="px-4 py-3 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity" data-part="open" type="button" title="Open scan result">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State -->
+<div class="glass-panel rounded p-10 text-center hidden" id="history-empty">
+<span class="material-symbols-outlined text-4xl text-outline mb-4 inline-block">history</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">No scans yet</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Scan results are stored in the local SQLite database. Run a scan to see it here.</p>
+<button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-4 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors" onclick="window.location.href='scanner.html'">
+<span class="material-symbols-outlined mr-2 align-middle" data-icon="radar">radar</span>
+                        Go to Scanner
+                    </button>
+</div>
+<!-- Error State -->
+<div class="glass-panel rounded p-10 text-center hidden" id="history-error">
+<span class="material-symbols-outlined text-4xl text-error mb-4 inline-block">error</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">History unavailable</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6" id="history-error-msg">Could not reach the history API.</p>
+<button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-4 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors" id="history-retry">
+<span class="material-symbols-outlined mr-2 align-middle" data-icon="refresh">refresh</span>
+                        Retry
+                    </button>
+</div>
+<!-- Pagination (Simple) -->
+<div class="flex justify-between items-center mt-4 text-on-surface-variant font-label-sm text-label-sm">
+<span id="pagination-info">—</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container border border-outline-variant rounded hover:text-primary hover:border-primary-fixed transition-colors disabled:opacity-50">Prev</button>
+<button class="px-3 py-1 bg-surface-container border border-outline-variant rounded hover:text-primary hover:border-primary-fixed transition-colors">Next</button>
+</div>
+</div>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script>
+const HISTORY_LIMIT = 50;
+
+function $(id) { return document.getElementById(id); }
+
+function fmtUtc(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || "");
+    return d.toISOString().replace("T", " ").slice(0, 19);
+}
+
+function pct(p) { return Math.round((Number(p) || 0) * 100); }
+
+function showError(message) {
+    $("history-table").classList.add("hidden");
+    $("history-empty").classList.add("hidden");
+    $("history-error").classList.remove("hidden");
+    $("history-error-msg").textContent = message || ("Could not reach the history API at " + API_BASE_URL + ".");
+}
+
+function render(scans, template) {
+    $("history-error").classList.add("hidden");
+    if (!scans.length) {
+        $("history-table").classList.add("hidden");
+        $("history-empty").classList.remove("hidden");
+        $("history-count").textContent = "No scans yet";
+        $("pagination-info").textContent = "Showing 0 entries";
+        return;
+    }
+    const tbody = $("history-body");
+    tbody.innerHTML = "";
+    scans.forEach(function (s) {
+        const row = template.cloneNode(true);
+        row.removeAttribute("id");
+        row.style.display = "";
+        const phish = s.prediction === "PHISH";
+        row.classList.remove("threat-safe");
+        row.classList.add(phish ? "threat-phish" : "threat-safe");
+        row.querySelector('[data-part="time"]').textContent = fmtUtc(s.created_at);
+        const urlCell = row.querySelector('[data-part="url"]');
+        urlCell.textContent = s.url;
+        urlCell.setAttribute("title", s.url);
+        const verdict = row.querySelector('[data-part="verdict"]');
+        verdict.textContent = "[" + s.prediction + "]";
+        verdict.className = "inline-block px-2 py-1 rounded text-[10px] uppercase font-bold tracking-widest w-full border " +
+            (phish ? "bg-error-container/20 text-error border-error/30" : "bg-primary-container/10 text-primary-fixed-dim border-primary-fixed-dim/30");
+        const bar = row.querySelector('[data-part="bar"]');
+        bar.className = "h-full " + (phish ? "bg-error" : "bg-primary-fixed-dim");
+        bar.style.width = pct(s.probability) + "%";
+        const conf = row.querySelector('[data-part="confidence"]');
+        conf.textContent = pct(s.probability) + "%";
+        conf.className = "text-xs w-8 text-right " + (phish ? "text-error" : "text-primary-fixed-dim");
+        const model = row.querySelector('[data-part="model"]');
+        model.textContent = s.model_name
+            ? s.model_name + (s.model_version ? " (" + s.model_version + ")" : "")
+            : "System (Auto)";
+        row.querySelector('[data-part="open"]').addEventListener("click", function () {
+            window.location.href = "result.html?id=" + s.id;
+        });
+        tbody.appendChild(row);
+    });
+    $("history-table").classList.remove("hidden");
+    $("history-empty").classList.add("hidden");
+    const n = scans.length;
+    $("history-count").textContent = n + " scan" + (n === 1 ? "" : "s") + " in database";
+    $("pagination-info").textContent = "Showing 1 to " + n + " of " + n + " entries";
+}
+
+function loadHistory() {
+    const template = $("history-row-template");
+    fetch(API_BASE_URL + "/api/history?limit=" + HISTORY_LIMIT)
+        .then(function (r) {
+            return r.json().then(function (data) {
+                if (!r.ok) {
+                    const detail = data && data.detail;
+                    throw new Error(typeof detail === "string" ? detail : "History API error (HTTP " + r.status + ").");
+                }
+                return data;
+            });
+        })
+        .then(function (data) {
+            render(Array.isArray(data.scans) ? data.scans : [], template);
+        })
+        .catch(function (err) {
+            showError(err instanceof TypeError
+                ? "Could not reach the history API at " + API_BASE_URL + ". Make sure the backend is running (uvicorn app.main:app) and try again."
+                : (err.message || "Failed to load scan history."));
+        });
+}
+
+$("history-retry").addEventListener("click", loadHistory);
+
+loadHistory();
+</script>
+</body></html>

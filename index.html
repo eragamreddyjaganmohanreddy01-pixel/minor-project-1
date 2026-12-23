@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phish-Mark-ML | Precision Security</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary-fixed/30 selection:text-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-background dark:bg-background border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<a href="index.html"><span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">Phish-Mark-ML</span></a>
+</div>
+<div class="hidden md:flex items-center space-x-6">
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary transition-colors" href="scanner.html">Scanner</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary transition-colors flex items-center gap-1" href="scanner.html#watermark"><span class="material-symbols-outlined text-[16px] text-primary-fixed">verified</span> Watermark</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary transition-colors" href="dashboard.html">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary transition-colors" href="model-performance.html">Model Performance</a>
+<a class="font-body-md text-body-md text-on-surface-variant font-medium hover:text-primary transition-colors" href="report-showcase.html">Research & Docs</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed border border-primary-fixed/30 px-4 py-2 rounded glow-hover transition-all duration-300" onclick="window.location.href='scanner.html'">Launch Scanner</button>
+<a class="font-label-sm text-label-sm uppercase tracking-widest bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded hover:bg-primary-fixed-dim transition-colors shadow-[0_0_10px_rgba(95,251,214,0.3)] inline-flex items-center gap-2 text-decoration-none" href="PhishMark-ML_Minor_Project_Report.docx" download>Download Report</a>
+</div>
+</nav>
+<main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full flex flex-col gap-24">
+<!-- Hero Section -->
+<section class="relative flex flex-col lg:flex-row items-center gap-12 pt-12 lg:pt-24">
+<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(95,251,214,0.05)_0%,transparent_70%)]"></div>
+<div class="lg:w-1/2 flex flex-col gap-6 z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary-fixed/20 bg-primary-fixed/5 w-fit">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed">security</span>
+<span class="font-code-md text-code-md text-primary-fixed">v2.4.0 Engine Deployed</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary">Watermarking &amp; ML <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-fixed to-secondary-fixed">Phishing Detection</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+    <strong>Watermarking and Machine Learning Framework for High-Accuracy Detection of AI-Generated Phishing Emails</strong> — combining statistical KGW watermark verification, NLP stylometry, URL lexical analysis, and Bayesian risk synthesis.
+</p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<button class="font-label-sm text-label-sm uppercase tracking-widest bg-primary-fixed text-on-primary-fixed px-8 py-4 rounded hover:bg-primary-fixed-dim transition-all shadow-[0_0_15px_rgba(95,251,214,0.4)] hover:shadow-[0_0_25px_rgba(95,251,214,0.6)] flex items-center justify-center gap-2" onclick="window.location.href='scanner.html'">
+    Deploy Now <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+<button class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed border border-primary-fixed/40 px-6 py-4 rounded hover:bg-primary-fixed/10 transition-colors flex items-center justify-center gap-2 glass-panel" onclick="window.location.href='scanner.html#watermark'">
+    <span class="material-symbols-outlined text-[18px]">verified</span> Watermark Detector
+</button>
+<button class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface border border-outline-variant px-6 py-4 rounded hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 glass-panel" onclick="window.location.href='report-showcase.html'">
+    Documentation
+</button>
+</div>
+</div>
+<div class="lg:w-1/2 relative w-full aspect-video rounded-lg overflow-hidden glass-panel group">
+<div class="scanline"></div>
+<div class="absolute top-0 left-0 w-full h-8 bg-surface-container-high border-b border-outline-variant flex items-center px-4 gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+<div class="w-2 h-2 rounded-full bg-primary-fixed"></div>
+<span class="ml-4 font-code-md text-[12px] text-on-surface-variant">live_analysis_feed.log</span>
+</div>
+<div class="p-6 pt-12 font-code-md text-code-md text-primary-fixed/80 h-full overflow-hidden flex flex-col gap-2">
+<p class="text-on-surface-variant">&gt; Initializing Phish-Mark-ML engine...</p>
+<p class="text-on-surface-variant">&gt; Connecting to global threat feed... <span class="text-primary-fixed">[OK]</span></p>
+<p>&gt; Scanning inbound request: <span class="text-secondary">https://secure-login.billing-update.com</span></p>
+<p class="text-error">&gt; WARNING: Suspicious domain entropy detected.</p>
+<p class="text-primary-fixed/60 pl-4">|- Feature extraction complete (42 ms)</p>
+<p class="text-primary-fixed/60 pl-4">|- Evaluating against NLP model...</p>
+<p class="text-error font-bold">&gt; [PHISH] Confidence: 99.7% | Threat isolated.</p>
+<p class="animate-pulse">_</p>
+</div>
+</div>
+</section>
+<!-- Feature Grid (Bento) -->
+<section class="flex flex-col gap-8">
+<div class="flex flex-col gap-2 text-center items-center">
+<h2 class="font-headline-lg text-headline-lg text-primary">Core Capabilities</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Engineered for high-stakes environments where rapid cognitive processing of threat data is paramount.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="glass-panel p-8 rounded-lg flex flex-col gap-4 glow-hover transition-all duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-primary-fixed">radar</span>
+</div>
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary-fixed">speed</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Real-Time Detection</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sub-50ms inference times ensure malicious payloads are blocked before they reach the user, without adding latency.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-panel p-8 rounded-lg flex flex-col gap-4 glow-hover transition-all duration-300 relative overflow-hidden group md:col-span-2 bg-gradient-to-br from-surface-container-lowest to-surface-container">
+<div class="absolute right-0 bottom-0 w-64 h-32 opacity-20 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(95,251,214,0.1) 10px, rgba(95,251,214,0.1) 20px);"></div>
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary-fixed">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Model Explainability</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">Don't just block a threat; understand why. Our transparent AI provides detailed breakdown of which features triggered an alert, aiding analyst investigations.</p>
+<div class="mt-4 flex gap-2 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface border border-outline-variant font-code-md text-[12px] text-on-surface-variant">Domain Age</span>
+<span class="px-2 py-1 rounded bg-surface border border-error/50 font-code-md text-[12px] text-error">Homoglyph Use</span>
+<span class="px-2 py-1 rounded bg-surface border border-outline-variant font-code-md text-[12px] text-on-surface-variant">SSL Cert</span>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="glass-panel p-8 rounded-lg flex flex-col gap-4 glow-hover transition-all duration-300 md:col-span-2 bg-surface-container-lowest border-l-2 border-l-primary-fixed">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary-fixed">api</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Seamless API Integration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Integrate directly into your existing SIEM, SOAR, or custom email filtering pipelines with our RESTful and gRPC APIs.</p>
+<div class="bg-[#020C1B] rounded p-4 border border-outline-variant mt-2 font-code-md text-code-md text-secondary overflow-x-auto">
+<code>curl -X POST https://api.phish-mark.ml/v1/scan \<br/>
+                          -H "Authorization: Bearer $TOKEN" \<br/>
+                          -d '{"url": "https://suspicious-link.com"}'</code>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="glass-panel p-8 rounded-lg flex flex-col gap-4 glow-hover transition-all duration-300">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary-fixed">monitoring</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Continuous Learning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Models update autonomously based on real-time threat intelligence and validation protocols.</p>
+</div>
+<!-- Feature 5: Watermark Provenance Detection -->
+<div class="glass-panel p-8 rounded-lg flex flex-col gap-4 glow-hover transition-all duration-300 md:col-span-3 bg-gradient-to-r from-surface-container-lowest via-surface-container to-surface-container-lowest border-l-4 border-l-primary-fixed relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[80px] text-primary-fixed">verified</span>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center border border-primary-fixed/40">
+            <span class="material-symbols-outlined text-primary-fixed text-2xl">verified</span>
+        </div>
+        <div>
+            <h3 class="font-headline-md text-headline-md text-primary">Statistical Watermark Detection</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+                Kirchenbauer et al. (ICML 2023) green-token partition Z-test and zero-width character (ZWC) provenance signatures for rigorous AI-generated text attribution.
+            </p>
+        </div>
+    </div>
+    <a class="px-6 py-3 rounded font-label-sm text-xs uppercase tracking-widest bg-primary-fixed text-on-primary-fixed hover:bg-surface-tint transition-all shadow-[0_0_12px_rgba(95,251,214,0.3)] flex items-center gap-2 whitespace-nowrap" href="scanner.html#watermark">
+        Launch Detector <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </a>
+</div>
+<div class="mt-2 flex gap-2 flex-wrap">
+    <span class="px-2.5 py-1 rounded bg-surface border border-primary-fixed/30 font-code-md text-[11px] text-primary-fixed">KGW Hypothesis Testing</span>
+    <span class="px-2.5 py-1 rounded bg-surface border border-primary-fixed/30 font-code-md text-[11px] text-primary-fixed">U+200B Zero-Width Signatures</span>
+    <span class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-code-md text-[11px] text-on-surface-variant">Provenanced AI Tracking</span>
+    <span class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-code-md text-[11px] text-on-surface-variant">Zero False Positives</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="glass-panel rounded-xl p-12 text-center flex flex-col items-center gap-6 relative overflow-hidden border border-primary-fixed/20 shadow-[0_0_50px_rgba(95,251,214,0.05)]">
+<div class="absolute inset-0 bg-gradient-to-b from-primary-fixed/5 to-transparent pointer-events-none"></div>
+<h2 class="font-headline-lg text-headline-lg text-primary z-10">Secure Your Network Today</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl z-10">
+                Join industry leaders who trust Phish-Mark-ML for predictive threat analysis. Start your 14-day enterprise trial.
+            </p>
+<div class="flex gap-4 mt-4 z-10">
+<button class="font-label-sm text-label-sm uppercase tracking-widest bg-primary-fixed text-on-primary-fixed px-8 py-4 rounded hover:bg-primary-fixed-dim transition-all shadow-[0_0_15px_rgba(95,251,214,0.3)]" onclick="window.location.href='login.html'">
+                    Request Demo
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-background dark:bg-background border-t border-outline-variant gap-4">
+<span class="font-code-md text-code-md text-primary">© 2024 Phish-Mark-ML. Encrypted &amp; Secure.</span>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">API Documentation</a>
+</div>
+</footer>
+</body></html>

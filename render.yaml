@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: phishmark-ml
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: PHISHMARK_DB_PATH
+        value: /tmp/phishmark.db

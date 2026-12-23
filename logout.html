@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logout - Phish-Mark-ML</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-background bg-mesh p-4">
+<div class="w-full max-w-md glass-panel rounded-xl p-8 shadow-2xl relative overflow-hidden text-center">
+<!-- Subtle top accent line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-50"></div>
+<div class="mb-6">
+<span class="material-symbols-outlined text-5xl text-primary-fixed">logout</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-2 tracking-tighter">SIGNED OUT</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Your secure session has been terminated. All active threat-feed connections were closed.</p>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-transparent border border-primary-fixed text-primary-fixed hover:bg-primary-fixed/10 hover:shadow-[0_0_15px_rgba(95,251,214,0.2)] font-label-sm text-label-sm uppercase tracking-widest py-3 rounded transition-all duration-300" onclick="window.location.href='login.html'">
+                Return to Login
+            </button>
+<button class="w-full flex items-center justify-center gap-2 bg-surface-variant hover:bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md py-2.5 rounded transition-colors" onclick="window.location.href='index.html'">
+<span class="material-symbols-outlined text-lg">home</span>
+                    Back to Homepage
+                </button>
+</div>
+<div class="mt-8">
+<p class="font-label-sm text-label-sm text-outline flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">encrypted</span>
+                Session Closed Securely
+            </p>
+</div>
+</div>
+</body></html>

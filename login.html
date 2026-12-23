@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Phish-Mark-ML</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-background bg-mesh p-4">
+<div class="w-full max-w-md glass-panel rounded-xl p-8 shadow-2xl relative overflow-hidden">
+<!-- Subtle top accent line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-50"></div>
+<div class="text-center mb-8">
+<a href="index.html"><h1 class="font-display-lg text-display-lg text-primary mb-2 tracking-tighter">PHISH-MARK-ML</h1></a>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure Access Terminal</p>
+</div>
+<form class="space-y-6" onsubmit="window.location.href='dashboard.html'; return false;">
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-secondary mb-2" for="email">Identifier</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-xl">person</span>
+</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded text-on-surface py-3 pl-10 pr-3 glow-input font-code-md text-code-md transition-all outline-none" id="email" placeholder="analyst@secure.domain" required="" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block font-label-sm text-label-sm uppercase text-secondary" for="password">Passphrase</label>
+<a class="font-label-sm text-label-sm text-primary-fixed hover:text-primary transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-xl">lock</span>
+</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded text-on-surface py-3 pl-10 pr-3 glow-input font-code-md text-code-md transition-all outline-none" id="password" placeholder="••••••••••••" required="" type="password"/>
+</div>
+</div>
+<button class="w-full bg-transparent border border-primary-fixed text-primary-fixed hover:bg-primary-fixed/10 hover:shadow-[0_0_15px_rgba(95,251,214,0.2)] font-label-sm text-label-sm uppercase tracking-widest py-3 rounded transition-all duration-300" type="submit">
+                Authenticate
+            </button>
+</form>
+<div class="mt-8">
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-[#112240] text-on-surface-variant font-label-sm text-label-sm">SECURE PROTOCOLS</span>
+</div>
+</div>
+<div class="mt-6">
+<button class="w-full flex items-center justify-center gap-2 bg-surface-variant hover:bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md py-2.5 rounded transition-colors" onclick="window.location.href='dashboard.html'">
+<span class="material-symbols-outlined text-lg">vpn_key</span>
+                    Sign in with SSO
+                </button>
+</div>
+</div>
+<div class="mt-8 text-center">
+<p class="font-label-sm text-label-sm text-outline flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">encrypted</span>
+                End-to-End Encrypted Session
+            </p>
+</div>
+</div>
+</body></html>

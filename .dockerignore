@@ -1,0 +1,13 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.db
+*.log
+.env
+build_report.py
+clean_script.py
+DEPLOYMENT.md
+README.md

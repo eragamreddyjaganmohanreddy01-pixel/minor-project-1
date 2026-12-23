@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phish-Mark-ML - Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<script src="js/config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest docked left-0 h-full w-64 border-r border-outline-variant flat no shadows fixed left-0 top-0 bottom-0 flex flex-col py-4 z-40 hidden md:flex">
+<div class="px-gutter mb-8 flex flex-col items-center border-b border-outline-variant pb-6">
+<div class="w-12 h-12 rounded-full bg-surface-container-high mb-3 flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl" data-icon="security" data-weight="fill">security</span>
+</div>
+<h1 class="font-code-md text-code-md text-primary-fixed font-bold tracking-tight">PHISH-MARK-ML</h1>
+<p class="text-on-surface-variant mt-1" style="font-size: 10px;">Precision Security</p>
+</div>
+<div class="flex-1 px-4 space-y-1">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="dashboard.html">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="scanner.html">
+<span class="material-symbols-outlined mr-3" data-icon="security">security</span>
+                Scanner
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="history.html">
+<span class="material-symbols-outlined mr-3" data-icon="history">history</span>
+                History
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="analytics.html">
+<span class="material-symbols-outlined mr-3" data-icon="insights">insights</span>
+                Analytics
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="model-performance.html">
+<span class="material-symbols-outlined mr-3" data-icon="query_stats">query_stats</span>
+                Model Performance
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="admin.html">
+<span class="material-symbols-outlined mr-3" data-icon="admin_panel_settings">admin_panel_settings</span>
+                Admin
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="help.html">
+<span class="material-symbols-outlined mr-3" data-icon="help">help</span>
+                Help
+            </a>
+</div>
+<div class="px-4 mt-auto space-y-4">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 flex items-center px-4 py-3 rounded" href="logout.html">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col md:ml-64 relative overflow-y-auto">
+<!-- TopAppBar Mobile Placeholder -->
+<header class="md:hidden flex items-center justify-between px-gutter py-4 bg-background border-b border-outline-variant">
+<h1 class="font-code-md text-code-md text-primary-fixed font-bold tracking-tight">PHISH-MARK-ML</h1>
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</header>
+<div class="px-gutter md:px-margin-desktop py-8 max-w-[1000px] mx-auto w-full">
+<header class="mb-8 text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2" id="scanner-page-title">Watermarking and Machine Learning Framework for High-Accuracy Detection of AI-Generated Phishing Emails</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant" id="scanner-page-desc">Comprehensive hybrid framework integrating email linguistic features, URL lexical analysis, AI generation scoring, and statistical watermark verification.</p>
+</header>
+<!-- Scanner Tabs -->
+<div class="flex gap-1 mb-6 bg-surface-container rounded p-1 w-fit">
+<button class="px-4 py-2 rounded font-label-sm text-label-sm uppercase tracking-widest transition-colors flex items-center gap-1.5" id="tab-email" style="background:rgba(95,251,214,0.15);color:#5ffbd6;border:1px solid rgba(95,251,214,0.3);">
+<span class="material-symbols-outlined text-[16px] align-middle">mark_email_read</span> Hybrid Email Analysis
+</button>
+<button class="px-4 py-2 rounded font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5" id="tab-url">
+<span class="material-symbols-outlined text-[16px] align-middle">link</span> URL Scanner
+</button>
+<button class="px-4 py-2 rounded font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5" id="tab-watermark">
+<span class="material-symbols-outlined text-[16px] align-middle">verified</span> Watermark Detection
+</button>
+</div>
+<!-- Email Scanner Panel -->
+<div id="panel-email">
+<div class="glass-panel p-8 rounded-lg mb-8 shadow-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed-dim to-transparent opacity-50"></div>
+
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-6 border-b border-outline-variant/40">
+    <div>
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-fixed text-2xl">mark_email_read</span>
+            <h3 class="font-headline-md text-headline-md text-primary font-bold">Hybrid Email Analysis</h3>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Watermarking and Machine Learning Framework for High-Accuracy Detection of AI-Generated Phishing Emails.
+        </p>
+    </div>
+    <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded font-code-md text-xs bg-primary-fixed/10 text-primary-fixed border border-primary-fixed/30 font-semibold tracking-wider uppercase whitespace-nowrap">
+            Hybrid Multi-Source Engine
+        </span>
+    </div>
+</div>
+
+<form class="flex flex-col gap-4" id="email-form" novalidate="">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Subject</label>
+<input class="w-full bg-surface-dim border border-outline-variant rounded py-3 px-4 font-code-md text-code-md text-primary placeholder-on-surface-variant focus:outline-none input-glow transition-all" id="email-subject" placeholder="Meeting agenda for tomorrow" type="text" autocomplete="off"/>
+</div>
+<div class="relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Sender</label>
+<input class="w-full bg-surface-dim border border-outline-variant rounded py-3 px-4 font-code-md text-code-md text-primary placeholder-on-surface-variant focus:outline-none input-glow transition-all" id="email-sender" placeholder="alice@example.com" type="text" autocomplete="off"/>
+</div>
+</div>
+<div class="relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Email Body</label>
+<textarea class="w-full bg-surface-dim border border-outline-variant rounded py-3 px-4 font-code-md text-code-md text-primary placeholder-on-surface-variant focus:outline-none input-glow transition-all resize-y" id="email-body" placeholder="Paste the email body here..." rows="6"></textarea>
+</div>
+<div class="relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">URLs found in email <span class="text-on-surface-variant normal-case">(comma-separated)</span></label>
+<input class="w-full bg-surface-dim border border-outline-variant rounded py-3 px-4 font-code-md text-code-md text-primary placeholder-on-surface-variant focus:outline-none input-glow transition-all" id="email-urls" placeholder="https://example.com/login, https://another.com" type="text" autocomplete="off"/>
+</div>
+<div class="flex justify-end">
+<button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-3 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors flex items-center justify-center min-w-[160px]" id="email-scan-button" type="submit">
+<span class="material-symbols-outlined mr-2" id="email-scan-icon" data-icon="radar">radar</span>
+<span id="email-scan-label">Scan Email</span>
+</button>
+</div>
+</form>
+<!-- Scan status / error message -->
+<div class="hidden mt-6 p-4 rounded border border-error/30 bg-error/10 flex items-start gap-3" id="email-status">
+<span class="material-symbols-outlined text-error" data-icon="error">error</span>
+<div>
+<p class="font-label-sm text-label-sm text-error uppercase tracking-widest mb-1" id="email-status-title">Scan Failed</p>
+<p class="font-body-md text-body-md text-on-error-container" id="email-status-msg"></p>
+</div>
+</div>
+</div>
+</div>
+<!-- URL Scanner Panel -->
+<div id="panel-url" class="hidden">
+<div class="glass-panel p-8 rounded-lg mb-8 shadow-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed-dim to-transparent opacity-50"></div>
+<form class="flex flex-col md:flex-row gap-4" id="scan-form" novalidate="">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="link">link</span>
+<input class="w-full bg-surface-dim border border-outline-variant rounded py-4 pl-12 pr-4 font-code-md text-code-md text-primary placeholder-on-surface-variant focus:outline-none input-glow transition-all" id="url-input" placeholder="https://example.com/login" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+</div>
+<button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-4 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors flex items-center justify-center min-w-[160px]" id="scan-button" type="submit">
+<span class="material-symbols-outlined mr-2" id="scan-button-icon" data-icon="radar">radar</span>
+<span id="scan-button-label">Execute Scan</span>
+</button>
+</form>
+<!-- Scan status / error message -->
+<div class="hidden mt-6 p-4 rounded border border-error/30 bg-error/10 flex items-start gap-3" id="scan-status">
+<span class="material-symbols-outlined text-error" data-icon="error">error</span>
+<div>
+<p class="font-label-sm text-label-sm text-error uppercase tracking-widest mb-1" id="scan-status-title">Scan Failed</p>
+<p class="font-body-md text-body-md text-on-error-container" id="scan-status-msg"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Watermark Detector Panel -->
+<div id="panel-watermark" class="hidden">
+<div class="glass-panel p-8 rounded-lg mb-8 shadow-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed-dim to-transparent opacity-50"></div>
+
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-6 border-b border-outline-variant/40">
+    <div>
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-fixed text-2xl">verified</span>
+            <h3 class="font-headline-md text-headline-md text-primary font-bold">Statistical Watermark Detector</h3>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Analyze text for Kirchenbauer et al. (ICML 2023) green-token partition Z-test and zero-width provenance signatures.
+        </p>
+    </div>
+    <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded font-code-md text-xs bg-primary-fixed/10 text-primary-fixed border border-primary-fixed/30 font-semibold tracking-wider uppercase">
+            KGW &bull; Z-Test &bull; ZWC
+        </span>
+    </div>
+</div>
+
+<!-- Preset test samples -->
+<div class="mb-6">
+    <label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2 tracking-wider">
+        Quick Test Presets
+    </label>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <button type="button" class="preset-btn px-3 py-2.5 rounded font-code-md text-xs bg-surface-dim hover:bg-surface-container-high border border-outline-variant hover:border-primary-fixed/50 text-on-surface transition-all flex items-center gap-2 text-left" id="preset-wm">
+            <span class="material-symbols-outlined text-sm text-primary-fixed">verified</span>
+            <div>
+                <div class="font-bold text-primary">1. Watermarked AI</div>
+                <div class="text-[10px] text-on-surface-variant">KGW &gamma;=0.5 (Z &gt; 3.09)</div>
+            </div>
+        </button>
+        <button type="button" class="preset-btn px-3 py-2.5 rounded font-code-md text-xs bg-surface-dim hover:bg-surface-container-high border border-outline-variant hover:border-primary-fixed/50 text-on-surface transition-all flex items-center gap-2 text-left" id="preset-dual">
+            <span class="material-symbols-outlined text-sm text-tertiary-fixed">layers</span>
+            <div>
+                <div class="font-bold text-primary">2. Dual-Layer AI</div>
+                <div class="text-[10px] text-on-surface-variant">KGW + ZWC Signatures</div>
+            </div>
+        </button>
+        <button type="button" class="preset-btn px-3 py-2.5 rounded font-code-md text-xs bg-surface-dim hover:bg-surface-container-high border border-outline-variant hover:border-primary-fixed/50 text-on-surface transition-all flex items-center gap-2 text-left" id="preset-human">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+            <div>
+                <div class="font-bold text-primary">3. Human Email</div>
+                <div class="text-[10px] text-on-surface-variant">Natural text (Z &approx; 0)</div>
+            </div>
+        </button>
+        <button type="button" class="preset-btn px-3 py-2.5 rounded font-code-md text-xs bg-surface-dim hover:bg-surface-container-high border border-outline-variant hover:border-primary-fixed/50 text-on-surface transition-all flex items-center gap-2 text-left" id="preset-paraphrase">
+            <span class="material-symbols-outlined text-sm text-amber-400">sync_alt</span>
+            <div>
+                <div class="font-bold text-primary">4. Paraphrased</div>
+                <div class="text-[10px] text-on-surface-variant">Synonym perturbation</div>
+            </div>
+        </button>
+    </div>
+</div>
+
+<!-- Detection Hyperparameters Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 p-4 rounded bg-surface-container/60 border border-outline-variant/30">
+    <div>
+        <label class="block font-label-sm text-xs text-on-surface-variant uppercase mb-1">
+            Secret HMAC Key
+        </label>
+        <input class="w-full bg-surface-dim border border-outline-variant rounded py-2 px-3 font-code-md text-xs text-primary focus:outline-none input-glow" id="wm-key" type="text" value="research-only-key" autocomplete="off" />
+    </div>
+    <div>
+        <label class="block font-label-sm text-xs text-on-surface-variant uppercase mb-1">
+            Green List Ratio &gamma; (<span id="wm-gamma-val">0.50</span>)
+        </label>
+        <input class="w-full accent-primary-fixed h-2 bg-surface-dim rounded cursor-pointer mt-2" id="wm-gamma" type="range" min="0.2" max="0.8" step="0.05" value="0.5" />
+    </div>
+    <div>
+        <label class="block font-label-sm text-xs text-on-surface-variant uppercase mb-1">
+            Significance Threshold
+        </label>
+        <select class="w-full bg-surface-dim border border-outline-variant rounded py-2 px-3 font-code-md text-xs text-primary focus:outline-none input-glow" id="wm-z-threshold">
+            <option value="3.09" selected>Z &gt; 3.09 (&alpha; &lt; 0.001, 99.9% conf)</option>
+            <option value="2.58">Z &gt; 2.58 (&alpha; &lt; 0.005, 99.0% conf)</option>
+            <option value="1.96">Z &gt; 1.96 (&alpha; &lt; 0.025, 95.0% conf)</option>
+            <option value="1.64">Z &gt; 1.64 (&alpha; &lt; 0.050, 90.0% conf)</option>
+        </select>
+    </div>
+</div>
+
+<!-- Form -->
+<form id="wm-form" novalidate="">
+    <div class="relative mb-4">
+        <div class="flex justify-between items-center mb-1">
+            <label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Text to Analyze</label>
+            <span class="font-code-md text-xs text-on-surface-variant" id="wm-word-counter">0 words | 0 tokens</span>
+        </div>
+        <textarea class="w-full bg-surface-dim border border-outline-variant rounded py-3 px-4 font-code-md text-code-md text-primary placeholder-on-surface-variant focus:outline-none input-glow transition-all resize-y" id="wm-text" placeholder="Paste generated or suspicious text here to test for statistical watermark signals..." rows="5"></textarea>
+    </div>
+    <div class="flex justify-between items-center">
+        <button type="button" class="text-on-surface-variant hover:text-primary font-label-sm text-xs uppercase tracking-widest px-3 py-2" id="wm-clear-btn">
+            Clear Text
+        </button>
+        <button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-3 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors flex items-center justify-center min-w-[180px]" id="wm-scan-button" type="submit">
+            <span class="material-symbols-outlined mr-2" id="wm-scan-icon" data-icon="verified">verified</span>
+            <span id="wm-scan-label">Detect Watermark</span>
+        </button>
+    </div>
+</form>
+
+<!-- Scan status / error message -->
+<div class="hidden mt-6 p-4 rounded border border-error/30 bg-error/10 flex items-start gap-3" id="wm-status">
+    <span class="material-symbols-outlined text-error" data-icon="error">error</span>
+    <div>
+        <p class="font-label-sm text-label-sm text-error uppercase tracking-widest mb-1" id="wm-status-title">Scan Failed</p>
+        <p class="font-body-md text-body-md text-on-error-container" id="wm-status-msg"></p>
+    </div>
+</div>
+
+<!-- Watermark Results View -->
+<div class="hidden mt-8 pt-8 border-t border-outline-variant/40" id="wm-results-section">
+    <!-- Verdict Hero Banner -->
+    <div class="p-6 rounded-lg mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-all" id="wm-verdict-banner" style="background:rgba(95,251,214,0.08);border:1px solid rgba(95,251,214,0.3);">
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center bg-primary-fixed/20 text-primary-fixed" id="wm-verdict-icon-wrap">
+                <span class="material-symbols-outlined text-3xl" id="wm-verdict-icon">verified</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-3">
+                    <h4 class="font-headline-md text-headline-md font-bold tracking-tight text-primary-fixed" id="wm-verdict-title">WATERMARK DETECTED</h4>
+                    <span class="px-2.5 py-0.5 rounded font-code-md text-xs font-bold uppercase tracking-wider border bg-primary-fixed/20 text-primary-fixed border-primary-fixed/40" id="wm-verdict-badge">PROVENANCE CONFIRMED</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-1" id="wm-verdict-desc">
+                    Statistical green-token frequency significantly exceeds null expectation (p &lt; 0.001).
+                </p>
+            </div>
+        </div>
+        <div class="text-right">
+            <div class="font-code-md text-xs text-on-surface-variant uppercase tracking-widest">Confidence Interval</div>
+            <div class="font-display-lg text-3xl font-bold text-primary-fixed" id="wm-confidence-val">99.9%</div>
+        </div>
+    </div>
+
+    <!-- 4-metric Statistical Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-surface-container rounded p-4 border border-outline-variant/50">
+            <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-widest block mb-1">Z-Score</span>
+            <span class="font-display-lg text-2xl font-bold font-code-md text-primary" id="metric-z-score">+3.35</span>
+            <span class="text-[11px] text-on-surface-variant block mt-1" id="metric-z-sub">Threshold: &gt; 3.09</span>
+        </div>
+        <div class="bg-surface-container rounded p-4 border border-outline-variant/50">
+            <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-widest block mb-1">p-Value</span>
+            <span class="font-display-lg text-2xl font-bold font-code-md text-primary" id="metric-p-val">0.0004</span>
+            <span class="text-[11px] text-on-surface-variant block mt-1">One-sided Z-test</span>
+        </div>
+        <div class="bg-surface-container rounded p-4 border border-outline-variant/50">
+            <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-widest block mb-1">Green Token Ratio</span>
+            <span class="font-display-lg text-2xl font-bold font-code-md text-primary" id="metric-green-ratio">74.5%</span>
+            <span class="text-[11px] text-on-surface-variant block mt-1" id="metric-green-sub">Count: 35 / 47</span>
+        </div>
+        <div class="bg-surface-container rounded p-4 border border-outline-variant/50">
+            <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-widest block mb-1">Provenance Hash (ZWC)</span>
+            <span class="font-display-lg text-2xl font-bold font-code-md text-primary" id="metric-zwc-val">None</span>
+            <span class="text-[11px] text-on-surface-variant block mt-1" id="metric-zwc-sub">0 zero-width markers</span>
+        </div>
+    </div>
+
+    <!-- Visual Token Highlighter / Partition Inspector -->
+    <div class="glass-panel p-6 rounded-lg mb-6 border border-outline-variant">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-4 pb-3 border-b border-outline-variant/30">
+            <div>
+                <h5 class="font-headline-sm text-headline-sm text-primary font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary-fixed text-lg">segment</span>
+                    Interactive Token Partition Stream
+                </h5>
+                <p class="font-body-sm text-xs text-on-surface-variant mt-0.5">
+                    Tokens highlighted in green belong to the pseudo-random green list partitioned by context and secret key.
+                </p>
+            </div>
+            <!-- Legend -->
+            <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1 font-code-md text-xs text-primary-fixed">
+                    <span class="w-3 h-3 rounded bg-primary-fixed/20 border border-primary-fixed/60 inline-block"></span> Green Token (Watermarked)
+                </span>
+                <span class="flex items-center gap-1 font-code-md text-xs text-on-surface-variant">
+                    <span class="w-3 h-3 rounded bg-surface-dim border border-outline-variant inline-block"></span> Red Token
+                </span>
+            </div>
+        </div>
+
+        <!-- Token rendering stream -->
+        <div class="p-4 rounded bg-surface-dim/80 border border-outline-variant/40 min-h-[100px] max-h-[280px] overflow-y-auto leading-relaxed flex flex-wrap gap-1.5" id="wm-token-stream">
+            <!-- Tokens dynamically rendered here -->
+        </div>
+    </div>
+
+    <!-- Mathematical Invariant Callout -->
+    <div class="p-4 rounded-lg bg-surface-container border border-primary-fixed/30 flex items-start gap-3">
+        <span class="material-symbols-outlined text-primary-fixed text-xl mt-0.5">verified_user</span>
+        <div class="text-sm">
+            <p class="font-bold text-primary mb-1">Mathematical Safety Invariant:</p>
+            <p class="text-on-surface-variant leading-relaxed">
+                Detection of a watermark verifies that the text was synthesized through our controlled AI research pipeline with cryptographic key binding. In strict adherence to our safety protocol, <strong>watermark presence confirms provenance and is never equated with malicious phishing intent</strong>.
+            </p>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</div>
+</main>
+<script>
+(function () {
+    var tabEmail = document.getElementById("tab-email");
+    var tabUrl = document.getElementById("tab-url");
+    var tabWatermark = document.getElementById("tab-watermark");
+    var panelEmail = document.getElementById("panel-email");
+    var panelUrl = document.getElementById("panel-url");
+    var panelWatermark = document.getElementById("panel-watermark");
+    var pageTitle = document.getElementById("scanner-page-title");
+    var pageDesc = document.getElementById("scanner-page-desc");
+
+    function setActiveTab(activeTab, activePanel, title, desc) {
+        [tabEmail, tabUrl, tabWatermark].forEach(function(t) {
+            if (!t) return;
+            t.style.background = "";
+            t.style.color = "";
+            t.style.border = "";
+        });
+        [panelEmail, panelUrl, panelWatermark].forEach(function(p) {
+            if (!p) return;
+            p.classList.add("hidden");
+        });
+        activeTab.style.background = "rgba(95,251,214,0.15)";
+        activeTab.style.color = "#5ffbd6";
+        activeTab.style.border = "1px solid rgba(95,251,214,0.3)";
+        activePanel.classList.remove("hidden");
+        if (pageTitle && title) pageTitle.textContent = title;
+        if (pageDesc && desc) pageDesc.textContent = desc;
+    }
+
+    function showEmail() {
+        setActiveTab(tabEmail, panelEmail, "Watermarking and Machine Learning Framework for High-Accuracy Detection of AI-Generated Phishing Emails", "Comprehensive hybrid framework integrating email linguistic features, URL lexical analysis, AI generation scoring, and statistical watermark verification.");
+    }
+    function showUrl() {
+        setActiveTab(tabUrl, panelUrl, "URL Scanner", "Analyze URLs for malicious phishing indicators with Random Forest ML.");
+    }
+    function showWatermark() {
+        setActiveTab(tabWatermark, panelWatermark, "Statistical Watermark Detector", "Analyze LLM text for statistical watermark signals (Kirchenbauer et al. ICML 2023) and cryptographic provenance signatures.");
+    }
+
+    tabEmail.addEventListener("click", showEmail);
+    tabUrl.addEventListener("click", showUrl);
+    if (tabWatermark) tabWatermark.addEventListener("click", showWatermark);
+
+    if (window.location.hash === "#watermark") {
+        showWatermark();
+    } else if (window.location.hash === "#url") {
+        showUrl();
+    }
+
+    /* ── Email Scanner ── */
+    var emailForm = document.getElementById("email-form");
+    var emailSubject = document.getElementById("email-subject");
+    var emailSender = document.getElementById("email-sender");
+    var emailBody = document.getElementById("email-body");
+    var emailUrls = document.getElementById("email-urls");
+    var emailScanBtn = document.getElementById("email-scan-button");
+    var emailScanIcon = document.getElementById("email-scan-icon");
+    var emailScanLabel = document.getElementById("email-scan-label");
+    var emailStatusBox = document.getElementById("email-status");
+    var emailStatusTitle = document.getElementById("email-status-title");
+    var emailStatusMsg = document.getElementById("email-status-msg");
+
+    function emailShowError(title, msg) {
+        emailStatusTitle.textContent = title;
+        emailStatusMsg.textContent = msg;
+        emailStatusBox.classList.remove("hidden");
+    }
+    function emailHideError() { emailStatusBox.classList.add("hidden"); }
+    function emailSetLoading(loading) {
+        emailScanBtn.disabled = loading;
+        emailSubject.disabled = loading;
+        emailSender.disabled = loading;
+        emailBody.disabled = loading;
+        emailUrls.disabled = loading;
+        if (loading) {
+            emailScanIcon.textContent = "progress_activity";
+            emailScanIcon.classList.add("animate-spin");
+            emailScanLabel.textContent = "Scanning...";
+        } else {
+            emailScanIcon.textContent = "radar";
+            emailScanIcon.classList.remove("animate-spin");
+            emailScanLabel.textContent = "Scan Email";
+        }
+    }
+
+    function extractUrlsFromText(text) {
+        var re = /https?:\/\/[^\s,;'"<>]+/gi;
+        var matches = text.match(re) || [];
+        return matches.map(function(u) { return u.replace(/[.)]+$/, ""); });
+    }
+
+    emailForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        emailHideError();
+
+        var subject = (emailSubject.value || "").trim();
+        var sender = (emailSender.value || "").trim();
+        var body = (emailBody.value || "").trim();
+
+        if (!subject && !body) {
+            emailShowError("Invalid Input", "Please enter at least a subject or email body.");
+            return;
+        }
+
+        var urls = [];
+        var urlsRaw = (emailUrls.value || "").trim();
+        if (urlsRaw) {
+            urls = urlsRaw.split(",").map(function(u) { return u.trim(); }).filter(Boolean);
+        }
+        if (urls.length === 0 && body) {
+            urls = extractUrlsFromText(body);
+        }
+
+        emailSetLoading(true);
+
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, SCAN_TIMEOUT_MS);
+
+        fetch(API_BASE_URL + "/api/email/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ subject: subject, sender: sender, body: body, urls: urls }),
+            signal: controller.signal,
+        })
+        .then(function (response) {
+            return response.json().then(function (data) {
+                if (!response.ok) {
+                    var detail = data && data.detail
+                        ? (Array.isArray(data.detail) ? JSON.stringify(data.detail) : data.detail)
+                        : "Server error (HTTP " + response.status + ").";
+                    throw new Error(detail);
+                }
+                return data;
+            });
+        })
+        .then(function (data) {
+            if (!data || typeof data !== "object" || typeof data.email_prediction !== "string") {
+                throw new Error("Unexpected response format from server.");
+            }
+            sessionStorage.setItem("lastEmailScanResult", JSON.stringify({
+                scanType: "email",
+                subject: subject,
+                sender: sender,
+                body: body,
+                urls: urls,
+                scannedAt: new Date().toISOString(),
+                result: data,
+            }));
+            window.location.href = "result.html";
+        })
+        .catch(function (err) {
+            if (err.name === "AbortError") {
+                emailShowError("Scan timed out", "The API did not respond within " + (SCAN_TIMEOUT_MS / 1000) + " seconds. Check that the backend is running.");
+            } else if (err instanceof TypeError) {
+                emailShowError("API unavailable", "Could not reach the API at " + API_BASE_URL + ". Make sure the backend is running.");
+            } else {
+                emailShowError("Scan failed", err.message || "Something went wrong.");
+            }
+        })
+        .finally(function () {
+            clearTimeout(timer);
+            emailSetLoading(false);
+        });
+    });
+
+    /* ── URL Scanner (existing, uses config) ── */
+    var urlForm = document.getElementById("scan-form");
+    var urlInput = document.getElementById("url-input");
+    var scanButton = document.getElementById("scan-button");
+    var scanButtonIcon = document.getElementById("scan-button-icon");
+    var scanButtonLabel = document.getElementById("scan-button-label");
+    var statusBox = document.getElementById("scan-status");
+    var statusTitle = document.getElementById("scan-status-title");
+    var statusMsg = document.getElementById("scan-status-msg");
+
+    function showError(title, message) {
+        statusTitle.textContent = title;
+        statusMsg.textContent = message;
+        statusBox.classList.remove("hidden");
+    }
+    function hideError() { statusBox.classList.add("hidden"); }
+    function setLoading(loading) {
+        scanButton.disabled = loading;
+        urlInput.disabled = loading;
+        if (loading) {
+            scanButtonIcon.textContent = "progress_activity";
+            scanButtonIcon.classList.add("animate-spin");
+            scanButtonLabel.textContent = "Scanning...";
+        } else {
+            scanButtonIcon.textContent = "radar";
+            scanButtonIcon.classList.remove("animate-spin");
+            scanButtonLabel.textContent = "Execute Scan";
+        }
+    }
+    function validateUrl(raw) {
+        var url = (raw || "").trim();
+        if (!url) return "Please enter a URL to scan.";
+        if (url.length > 2048) return "URL is too long (max 2048 characters).";
+        if (/\s/.test(url)) return "URL must not contain whitespace.";
+        try { var parsed = new URL(url); } catch (e) { return "That does not look like a valid URL."; }
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "Only http:// and https:// URLs are supported.";
+        return null;
+    }
+
+    urlForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        hideError();
+        var url = urlInput.value.trim();
+        var error = validateUrl(url);
+        if (error) { showError("Invalid URL", error); return; }
+        setLoading(true);
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, SCAN_TIMEOUT_MS);
+        fetch(API_BASE_URL + "/api/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: url }),
+            signal: controller.signal,
+        })
+        .then(function (response) {
+            return response.json().then(function (data) {
+                if (!response.ok) {
+                    var detail = data && data.detail
+                        ? (Array.isArray(data.detail) ? JSON.stringify(data.detail) : data.detail)
+                        : "Server error (HTTP " + response.status + ").";
+                    throw new Error(detail);
+                }
+                return data;
+            });
+        })
+        .then(function (data) {
+            if (!data || typeof data !== "object" || typeof data.prediction !== "string") {
+                throw new Error("Unexpected response format from server.");
+            }
+            sessionStorage.setItem("lastScanResult", JSON.stringify({
+                scanType: "url",
+                url: url,
+                scannedAt: new Date().toISOString(),
+                result: data,
+            }));
+            window.location.href = "result.html";
+        })
+        .catch(function (err) {
+            if (err.name === "AbortError") {
+                showError("Scan timed out", "The API did not respond within " + (SCAN_TIMEOUT_MS / 1000) + " seconds.");
+            } else if (err instanceof TypeError) {
+                showError("API unavailable", "Could not reach the API at " + API_BASE_URL + ". Make sure the backend is running.");
+            } else {
+                showError("Scan failed", err.message || "Something went wrong.");
+            }
+        })
+        .finally(function () {
+            clearTimeout(timer);
+            setLoading(false);
+        });
+    });
+
+    /* ── Watermark Detector ── */
+    var wmForm = document.getElementById("wm-form");
+    var wmText = document.getElementById("wm-text");
+    var wmKey = document.getElementById("wm-key");
+    var wmGamma = document.getElementById("wm-gamma");
+    var wmGammaVal = document.getElementById("wm-gamma-val");
+    var wmZThreshold = document.getElementById("wm-z-threshold");
+    var wmScanBtn = document.getElementById("wm-scan-button");
+    var wmScanIcon = document.getElementById("wm-scan-icon");
+    var wmScanLabel = document.getElementById("wm-scan-label");
+    var wmStatusBox = document.getElementById("wm-status");
+    var wmStatusTitle = document.getElementById("wm-status-title");
+    var wmStatusMsg = document.getElementById("wm-status-msg");
+    var wmClearBtn = document.getElementById("wm-clear-btn");
+    var wmWordCounter = document.getElementById("wm-word-counter");
+    var wmResultsSection = document.getElementById("wm-results-section");
+
+    var PRESETS = {
+        wm: "Alert User Our Identity Requires Prompt Validation As Unusual Activity Been Flagged By The Defense Platform Kindly Verify Your Credentials Immediately To Prevent Temporary Suspension And Secure Enterprise Assets Failing To Comply Will Cause Revoked Access Notify Support If You Encounter Issues Throughout The Verification Procedure Immediately",
+        dual: "Alert User Our Identity Requires Prompt Validation As Unusual Activity Been Flagged By The Defense Platform.\u200b Kindly Verify Your Credentials Immediately To Prevent Temporary Suspension And Secure Enterprise Assets.\u200b Failing To Comply Will Cause Revoked Access.\u200b Notify Support If You Encounter Issues Throughout The Verification Procedure Immediately.",
+        human: "Hi team, just following up on our project review meeting scheduled for tomorrow afternoon at 2 PM. Please ensure that all slides and documentation are updated in the shared repository prior to the call. Let me know if you need any adjustments to the schedule. Thanks, Alex.",
+        paraphrase: "Security Alert: Your access needs verification because weird traffic was spotted by our systems. Check your login details quickly to stop any temporary lockout and protect company files. If you run into problems, reach out to helpdesk right now."
+    };
+
+    function updateCounter() {
+        if (!wmText || !wmWordCounter) return;
+        var str = (wmText.value || "").trim();
+        var words = str ? str.split(/\s+/).length : 0;
+        var tokens = str ? (str.match(/[a-zA-Z0-9]+(?:'[a-z]+)?/g) || []).length : 0;
+        wmWordCounter.textContent = words + " words | " + tokens + " tokens";
+    }
+
+    if (wmText) {
+        wmText.addEventListener("input", updateCounter);
+    }
+
+    if (wmGamma && wmGammaVal) {
+        wmGamma.addEventListener("input", function() {
+            wmGammaVal.textContent = parseFloat(wmGamma.value).toFixed(2);
+        });
+    }
+
+    if (wmClearBtn) {
+        wmClearBtn.addEventListener("click", function() {
+            if (wmText) wmText.value = "";
+            updateCounter();
+            if (wmResultsSection) wmResultsSection.classList.add("hidden");
+            if (wmStatusBox) wmStatusBox.classList.add("hidden");
+        });
+    }
+
+    function bindPreset(btnId, presetKey) {
+        var btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener("click", function() {
+            if (wmText) wmText.value = PRESETS[presetKey];
+            updateCounter();
+            if (wmStatusBox) wmStatusBox.classList.add("hidden");
+            runWatermarkScan();
+        });
+    }
+
+    bindPreset("preset-wm", "wm");
+    bindPreset("preset-dual", "dual");
+    bindPreset("preset-human", "human");
+    bindPreset("preset-paraphrase", "paraphrase");
+
+    function wmShowError(title, msg) {
+        if (!wmStatusBox) return;
+        wmStatusTitle.textContent = title;
+        wmStatusMsg.textContent = msg;
+        wmStatusBox.classList.remove("hidden");
+    }
+    function wmHideError() {
+        if (wmStatusBox) wmStatusBox.classList.add("hidden");
+    }
+
+    function wmSetLoading(loading) {
+        if (wmScanBtn) wmScanBtn.disabled = loading;
+        if (wmText) wmText.disabled = loading;
+        if (loading) {
+            if (wmScanIcon) {
+                wmScanIcon.textContent = "progress_activity";
+                wmScanIcon.classList.add("animate-spin");
+            }
+            if (wmScanLabel) wmScanLabel.textContent = "Analyzing...";
+        } else {
+            if (wmScanIcon) {
+                wmScanIcon.textContent = "verified";
+                wmScanIcon.classList.remove("animate-spin");
+            }
+            if (wmScanLabel) wmScanLabel.textContent = "Detect Watermark";
+        }
+    }
+
+    function renderWatermarkResults(data) {
+        if (!wmResultsSection) return;
+        wmResultsSection.classList.remove("hidden");
+
+        var detected = data.detected;
+        var zScore = Number(data.z_score) || 0;
+        var pVal = Number(data.p_value) || 0;
+        var greenRatio = Number(data.green_ratio) || 0;
+        var greenCount = Number(data.green_count) || 0;
+        var totalTokens = Number(data.total_tokens) || 0;
+        var hasHash = data.has_hash_signature || false;
+        var zwcCount = Number(data.zwc_count) || 0;
+        var confLevel = data.confidence_level || (detected ? "99.9%" : "none");
+
+        var banner = document.getElementById("wm-verdict-banner");
+        var icon = document.getElementById("wm-verdict-icon");
+        var iconWrap = document.getElementById("wm-verdict-icon-wrap");
+        var title = document.getElementById("wm-verdict-title");
+        var badge = document.getElementById("wm-verdict-badge");
+        var desc = document.getElementById("wm-verdict-desc");
+        var confVal = document.getElementById("wm-confidence-val");
+
+        if (confVal) {
+            confVal.textContent = confLevel === "none" ? "< 90%" : confLevel;
+        }
+
+        if (detected) {
+            if (banner) {
+                banner.style.background = "rgba(95,251,214,0.12)";
+                banner.style.border = "1px solid rgba(95,251,214,0.4)";
+            }
+            if (iconWrap) {
+                iconWrap.className = "w-14 h-14 rounded-full flex items-center justify-center bg-primary-fixed/20 text-primary-fixed";
+            }
+            if (icon) {
+                icon.textContent = "verified";
+                icon.className = "material-symbols-outlined text-3xl text-primary-fixed";
+            }
+            if (title) {
+                title.textContent = "WATERMARK DETECTED";
+                title.className = "font-headline-md text-headline-md font-bold tracking-tight text-primary-fixed";
+            }
+            if (badge) {
+                badge.textContent = hasHash ? "DUAL-LAYER PROVENANCE VERIFIED" : "AI PROVENANCE CONFIRMED";
+                badge.className = "px-2.5 py-0.5 rounded font-code-md text-xs font-bold uppercase tracking-wider border bg-primary-fixed/20 text-primary-fixed border-primary-fixed/40";
+            }
+            if (desc) {
+                desc.textContent = "Statistically significant green token bias (Z=" + (zScore >= 0 ? "+" : "") + zScore.toFixed(2) + ", p=" + (pVal < 0.0001 ? "<0.0001" : pVal.toFixed(4)) + "). Originates from our controlled AI pipeline.";
+            }
+            if (confVal) {
+                confVal.className = "font-display-lg text-3xl font-bold text-primary-fixed";
+            }
+        } else {
+            if (banner) {
+                banner.style.background = "rgba(148,163,184,0.08)";
+                banner.style.border = "1px solid rgba(148,163,184,0.25)";
+            }
+            if (iconWrap) {
+                iconWrap.className = "w-14 h-14 rounded-full flex items-center justify-center bg-surface-variant text-on-surface-variant";
+            }
+            if (icon) {
+                icon.textContent = "block";
+                icon.className = "material-symbols-outlined text-3xl text-on-surface-variant";
+            }
+            if (title) {
+                title.textContent = "NO WATERMARK DETECTED";
+                title.className = "font-headline-md text-headline-md font-bold tracking-tight text-on-surface";
+            }
+            if (badge) {
+                badge.textContent = "NATURAL / UNMARKED";
+                badge.className = "px-2.5 py-0.5 rounded font-code-md text-xs font-bold uppercase tracking-wider border bg-surface-dim text-on-surface-variant border-outline-variant";
+            }
+            if (desc) {
+                desc.textContent = "Token distribution adheres to the null hypothesis (Z=" + (zScore >= 0 ? "+" : "") + zScore.toFixed(2) + ", p=" + pVal.toFixed(4) + "). Consistent with natural human writing or unmarked generation.";
+            }
+            if (confVal) {
+                confVal.className = "font-display-lg text-3xl font-bold text-on-surface-variant";
+            }
+        }
+
+        var elZ = document.getElementById("metric-z-score");
+        if (elZ) elZ.textContent = (zScore >= 0 ? "+" : "") + zScore.toFixed(2);
+        var elP = document.getElementById("metric-p-val");
+        if (elP) elP.textContent = pVal < 0.0001 ? "< 0.0001" : pVal.toFixed(4);
+        var elRatio = document.getElementById("metric-green-ratio");
+        if (elRatio) elRatio.textContent = (greenRatio * 100).toFixed(1) + "%";
+        var elSub = document.getElementById("metric-green-sub");
+        if (elSub) elSub.textContent = "Count: " + greenCount + " / " + totalTokens;
+        
+        var metricZwc = document.getElementById("metric-zwc-val");
+        var metricZwcSub = document.getElementById("metric-zwc-sub");
+        if (metricZwc && metricZwcSub) {
+            if (hasHash) {
+                metricZwc.textContent = "Verified (" + zwcCount + " ZWC)";
+                metricZwc.className = "font-display-lg text-2xl font-bold font-code-md text-primary-fixed";
+                metricZwcSub.textContent = "U+200B provenance signature matched";
+            } else {
+                metricZwc.textContent = "None";
+                metricZwc.className = "font-display-lg text-2xl font-bold font-code-md text-on-surface-variant";
+                metricZwcSub.textContent = "0 zero-width markers";
+            }
+        }
+
+        // Token stream chips
+        var stream = document.getElementById("wm-token-stream");
+        if (stream) {
+            stream.innerHTML = "";
+            var tokens = data.tokens || [];
+            if (tokens.length === 0) {
+                var empty = document.createElement("p");
+                empty.className = "text-on-surface-variant text-sm italic";
+                empty.textContent = "No tokens parsed.";
+                stream.appendChild(empty);
+            } else {
+                tokens.forEach(function(t) {
+                    var span = document.createElement("span");
+                    span.className = t.is_green
+                        ? "px-2 py-0.5 rounded font-code-md text-xs bg-primary-fixed/20 text-primary-fixed border border-primary-fixed/40 inline-flex items-center gap-1 shadow-sm transition-transform hover:scale-105 cursor-default"
+                        : "px-2 py-0.5 rounded font-code-md text-xs bg-surface-container text-on-surface-variant border border-outline-variant/30 inline-flex items-center gap-1 transition-opacity opacity-75 hover:opacity-100 cursor-default";
+                    span.title = "Token: " + t.token + "\nContext: \"" + (t.context || "[START]") + "\"\nPartition: " + (t.is_green ? "GREEN (Favored)" : "RED (Neutral)");
+                    span.textContent = t.token;
+                    stream.appendChild(span);
+                });
+            }
+        }
+    }
+
+    function runWatermarkScan() {
+        wmHideError();
+        var text = (wmText ? wmText.value : "").trim();
+        if (!text) {
+            wmShowError("Input Required", "Please enter or paste text to analyze for watermark presence.");
+            return;
+        }
+
+        var key = (wmKey ? wmKey.value : "research-only-key").trim();
+        var gamma = parseFloat(wmGamma ? wmGamma.value : "0.5") || 0.5;
+        var zCrit = parseFloat(wmZThreshold ? wmZThreshold.value : "3.09") || 3.09;
+
+        wmSetLoading(true);
+
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, SCAN_TIMEOUT_MS);
+
+        fetch(API_BASE_URL + "/api/watermark/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                text: text,
+                secret_key: key,
+                gamma: gamma,
+                z_threshold: zCrit
+            }),
+            signal: controller.signal,
+        })
+        .then(function (response) {
+            return response.json().then(function (data) {
+                if (!response.ok) {
+                    var detail = data && data.detail ? data.detail : "Server error (HTTP " + response.status + ").";
+                    throw new Error(detail);
+                }
+                return data;
+            });
+        })
+        .then(function (data) {
+            renderWatermarkResults(data);
+        })
+        .catch(function (err) {
+            if (err.name === "AbortError") {
+                wmShowError("Scan timed out", "Watermark detection did not respond within timeout.");
+            } else {
+                wmShowError("Analysis Error", err.message || "Could not reach the API.");
+            }
+        })
+        .finally(function () {
+            clearTimeout(timer);
+            wmSetLoading(false);
+        });
+    }
+
+    if (wmForm) {
+        wmForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            runWatermarkScan();
+        });
+    }
+})();
+</script>
+</body></html>

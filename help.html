@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phish-Mark-ML - Help</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav aria-label="Main Navigation" class="bg-surface-container-lowest dark:bg-surface-container-lowest fixed left-0 top-0 bottom-0 flex flex-col py-4 docked h-full w-64 border-r border-outline-variant flat no shadows z-40 hidden md:flex">
+<!-- Header -->
+<div class="px-6 mb-8 flex flex-col items-center border-b border-outline-variant pb-6">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="security" data-weight="fill">security</span>
+</div>
+<h1 class="font-code-md text-code-md text-primary-fixed font-bold tracking-tight">PHISH-MARK-ML</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">Precision Security</p>
+</div>
+<!-- CTA -->
+<div class="px-4 mb-6">
+<button class="w-full py-2 px-4 rounded-DEFAULT bg-primary-fixed/10 text-primary-fixed font-label-sm text-label-sm border border-primary-fixed/30 hover:bg-primary-fixed/20 transition-colors uppercase tracking-wider flex items-center justify-center gap-2" onclick="window.location.href='scanner.html'">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+                Scan New URL
+            </button>
+</div>
+<!-- Main Nav Links -->
+<ul class="flex-1 overflow-y-auto px-2 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="scanner.html">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span>URL Scanner</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="history.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>History</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="analytics.html">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span>Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="model-performance.html">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span>Model Performance</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="admin.html">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</li>
+<li>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed font-label-sm text-label-sm uppercase tracking-widest" href="help.html">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</a>
+</li>
+</ul>
+<!-- Footer Link -->
+<div class="px-2 mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="logout.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 p-gutter md:p-margin-desktop flex flex-col gap-6 relative min-h-screen">
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant pb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Help Center</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Documentation and support resources.</p>
+</div>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="glass-panel p-6 rounded-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">search</span>
+                    Getting Started
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Use the URL Scanner to evaluate any target URL against the active ML models. Results are shown instantly with a confidence score and feature breakdown.</p>
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded border border-primary-fixed/30 bg-primary-fixed/10 text-primary-fixed font-label-sm text-label-sm uppercase">
+<span class="material-symbols-outlined text-sm">radar</span>
+                    Try the scanner
+                </span>
+</div>
+<div class="glass-panel p-6 rounded-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">mail</span>
+                    Support
+                </h3>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-primary-fixed">mail</span> support@phish-mark.ml
+                    </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-primary-fixed">chat</span> SOC Live Chat (24/7)
+                    </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-primary-fixed">description</span> API Documentation
+                    </li>
+</ul>
+</div>
+</section>
+</main>
+</body></html>

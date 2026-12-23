@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phish-Mark-ML - Analyst Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<script src="js/config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<nav aria-label="Main Navigation" class="bg-surface-container-lowest dark:bg-surface-container-lowest fixed left-0 top-0 bottom-0 flex flex-col py-4 docked h-full w-64 border-r border-outline-variant flat no shadows z-40 hidden md:flex">
+<div class="px-6 mb-8 flex flex-col items-center border-b border-outline-variant pb-6">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="security" data-weight="fill">security</span>
+</div>
+<h1 class="font-code-md text-code-md text-primary-fixed font-bold tracking-tight">PHISH-MARK-ML</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">Precision Security</p>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full py-2 px-4 rounded-DEFAULT bg-primary-fixed/10 text-primary-fixed font-label-sm text-label-sm border border-primary-fixed/30 hover:bg-primary-fixed/20 transition-colors uppercase tracking-wider flex items-center justify-center gap-2" onclick="window.location.href='scanner.html'">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+                Scan New URL
+            </button>
+</div>
+<ul class="flex-1 overflow-y-auto px-2 space-y-1">
+<li><a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed font-label-sm text-label-sm uppercase tracking-widest" href="dashboard.html"><span class="material-symbols-outlined" data-icon="dashboard">dashboard</span><span>Dashboard</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="scanner.html"><span class="material-symbols-outlined" data-icon="security">security</span><span>Scanner</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="history.html"><span class="material-symbols-outlined" data-icon="history">history</span><span>History</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="analytics.html"><span class="material-symbols-outlined" data-icon="insights">insights</span><span>Analytics</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="model-performance.html"><span class="material-symbols-outlined" data-icon="query_stats">query_stats</span><span>Model Performance</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="admin.html"><span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span><span>Admin</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1 font-label-sm text-label-sm uppercase tracking-widest" href="help.html"><span class="material-symbols-outlined" data-icon="help">help</span><span>Help</span></a></li>
+</ul>
+<div class="px-2 mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="logout.html"><span class="material-symbols-outlined" data-icon="logout">logout</span><span>Logout</span></a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 p-gutter md:p-margin-desktop flex flex-col gap-6 relative min-h-screen">
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant pb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Analyst Dashboard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time threat monitoring and system metrics.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3">
+<a href="scanner.html#watermark" class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-fixed/10 hover:bg-primary-fixed/20 text-primary-fixed border border-primary-fixed/30 font-label-sm text-xs uppercase tracking-wider transition-colors">
+    <span class="material-symbols-outlined text-sm">verified</span> Watermark Detector
+</a>
+<div id="api-status-badge" class="flex items-center gap-2 glass-panel px-4 py-2 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary-fixed">API ONLINE</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Metrics Grid (real data from API) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="metrics-grid">
+<div class="glass-panel p-5 rounded-lg flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Scans</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="data_usage">data_usage</span>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-primary" id="metric-total">—</p>
+<p class="font-code-md text-code-md text-on-surface-variant mt-1 text-sm">All time (URL + Email)</p>
+</div>
+</div>
+<div class="glass-panel p-5 rounded-lg border-l-2 border-l-error flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute inset-0 bg-error/5 z-0"></div>
+<div class="relative z-10 flex justify-between items-start">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Phishing Detected</h3>
+<span class="material-symbols-outlined text-error" data-icon="bug_report">bug_report</span>
+</div>
+<div class="relative z-10">
+<p class="font-display-lg text-display-lg text-error" id="metric-phish">—</p>
+<p class="font-code-md text-code-md text-on-surface-variant mt-1 text-sm" id="metric-phish-pct"></p>
+</div>
+</div>
+<div class="glass-panel p-5 rounded-lg border-l-2 border-l-primary-fixed flex flex-col justify-between h-32 glow-border">
+<div class="flex justify-between items-start">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Safe Scans</h3>
+<span class="material-symbols-outlined text-primary-fixed" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-primary" id="metric-safe">—</p>
+<p class="font-code-md text-code-md text-on-surface-variant mt-1 text-sm" id="metric-safe-pct"></p>
+</div>
+</div>
+<div class="glass-panel p-5 rounded-lg flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Last Scan</h3>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="font-code-md text-code-md text-primary" id="metric-last-scan">—</p>
+<p class="font-code-md text-code-md text-on-surface-variant mt-1 text-sm" id="metric-last-url">No scans yet</p>
+</div>
+</div>
+</section>
+<!-- Recent Activity Table -->
+<section class="glass-panel rounded-lg overflow-hidden flex flex-col">
+<div class="p-5 border-b border-outline-variant flex justify-between items-center bg-surface-container/50">
+<h3 class="font-headline-md text-headline-md text-primary">Recent Scan Activity</h3>
+<button class="font-label-sm text-label-sm text-primary-fixed hover:text-primary transition-colors flex items-center gap-1" onclick="window.location.href='history.html'">
+                    View All <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="px-5 py-3 font-medium">Timestamp</th>
+<th class="px-5 py-3 font-medium">Target</th>
+<th class="px-5 py-3 font-medium">Confidence</th>
+<th class="px-5 py-3 font-medium">Classification</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant/30" id="recent-body">
+<tr><td colspan="4" class="px-5 py-6 text-center text-on-surface-variant font-code-md">Loading recent scans...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+
+    function fmtTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso || "");
+        return d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+    }
+
+    fetch(API_BASE_URL + "/api/history?limit=20")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            var scans = Array.isArray(data.scans) ? data.scans : [];
+            var total = scans.length;
+            var phishCount = scans.filter(function(s){return s.prediction==="PHISH";}).length;
+            var safeCount = total - phishCount;
+
+            $("metric-total").textContent = total;
+            $("metric-phish").textContent = phishCount;
+            $("metric-safe").textContent = safeCount;
+            $("metric-phish-pct").textContent = total>0 ? Math.round(phishCount/total*100)+"% of scans" : "";
+            $("metric-safe-pct").textContent = total>0 ? Math.round(safeCount/total*100)+"% of scans" : "";
+
+            if (scans.length > 0) {
+                var last = scans[0];
+                $("metric-last-scan").textContent = fmtTime(last.created_at);
+                $("metric-last-url").textContent = last.url;
+            }
+
+            var tbody = $("recent-body");
+            tbody.innerHTML = "";
+            if (scans.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="px-5 py-6 text-center text-on-surface-variant font-code-md">No scans yet. <a href="scanner.html" class="text-primary-fixed hover:underline">Run a scan</a></td></tr>';
+                return;
+            }
+            scans.slice(0, 5).forEach(function (s) {
+                var phish = s.prediction === "PHISH";
+                var prob = Math.round((Number(s.probability)||0)*100);
+                var tr = document.createElement("tr");
+                tr.className = "hover:bg-surface-variant/30 transition-colors";
+                var barColor = phish ? "bg-error" : "bg-primary-fixed-dim";
+                var textColor = phish ? "text-error" : "text-primary-fixed-dim";
+                var badgeClass = phish
+                    ? "bg-error/10 text-error border border-error/20"
+                    : "bg-primary-fixed-dim/10 text-primary-fixed-dim border border-primary-fixed-dim/20";
+                tr.innerHTML =
+                    '<td class="px-5 py-3 text-outline font-code-md text-code-md">' + fmtTime(s.created_at) + '</td>' +
+                    '<td class="px-5 py-3 font-code-md text-code-md text-primary truncate max-w-xs">' + s.url + '</td>' +
+                    '<td class="px-5 py-3"><div class="flex items-center gap-2"><div class="w-16 h-1.5 bg-surface-variant rounded-full overflow-hidden"><div class="h-full ' + barColor + '" style="width:' + prob + '%"></div></div><span class="' + textColor + ' font-code-md text-code-md">' + (prob/100).toFixed(2) + '</span></div></td>' +
+                    '<td class="px-5 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ' + badgeClass + '">' + s.prediction + '</span></td>';
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(function () {
+            $("metric-total").textContent = "—";
+            $("metric-phish").textContent = "—";
+            $("metric-safe").textContent = "—";
+            $("recent-body").innerHTML = '<tr><td colspan="4" class="px-5 py-6 text-center text-error font-code-md">Could not reach the API. Is the backend running?</td></tr>';
+        });
+})();
+</script>
+</body></html>

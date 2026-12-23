@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phish-Mark-ML - Scan Result</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<script src="js/config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col bg-surface-container-lowest text-primary-fixed-dim w-64 h-full fixed left-0 top-0 bottom-0 border-r border-outline-variant py-4 z-40">
+<div class="px-gutter mb-8">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-fixed text-2xl" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-code-md text-code-md text-primary-fixed font-bold tracking-tight">PHISH-MARK-ML</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Precision Security</p>
+</div>
+<button class="mx-gutter mb-6 bg-transparent border border-primary-fixed text-primary-fixed hover:bg-primary-fixed/10 transition-colors py-2 px-4 rounded flex items-center justify-center gap-2 font-label-sm text-label-sm uppercase" onclick="window.location.href='scanner.html'">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Scan
+        </button>
+<div class="flex-1 overflow-y-auto px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed" href="scanner.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest font-bold">Scanner</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="history.html">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="analytics.html">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="model-performance.html">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Model Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="admin.html">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Admin</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="help.html">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Help</span>
+</a>
+</div>
+<div class="mt-auto px-2 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="logout.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-margin-desktop min-h-screen">
+<!-- Header -->
+<header class="flex justify-between items-start mb-8 border-b border-surface-variant pb-6">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-error" id="result-icon">warning</span>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight" id="result-page-title">Scan Result</h1>
+</div>
+<p class="font-body-md text-xs text-primary-fixed hidden mt-1 flex items-center gap-1.5" id="result-framework-badge">
+    <span class="material-symbols-outlined text-sm">verified</span> Watermarking and Machine Learning Framework for High-Accuracy Detection of AI-Generated Phishing Emails
+</p>
+<div class="flex items-center gap-3 mt-2">
+<p class="font-code-md text-code-md text-on-surface-variant bg-surface-container px-3 py-1 rounded border border-outline-variant max-w-full overflow-hidden text-ellipsis whitespace-nowrap">
+                        <span id="result-target-label">Target:</span> <span class="text-primary-fixed" id="result-url">—</span>
+</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">|</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Scanned: <span class="normal-case" id="result-time">—</span></p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-transparent border border-primary-fixed text-primary-fixed hover:bg-primary-fixed/10 transition-colors py-2 px-4 rounded flex items-center gap-2 font-label-sm text-label-sm uppercase" id="export-button">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Export Report
+                </button>
+</div>
+</header>
+<!-- Empty State -->
+<div class="glass-panel rounded-xl p-10 text-center hidden" id="empty-state">
+<span class="material-symbols-outlined text-4xl text-outline mb-4 inline-block">radar</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">No scan result found</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Run a scan from the Scanner to see the real API result here.</p>
+<button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-4 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors" onclick="window.location.href='scanner.html'">
+<span class="material-symbols-outlined mr-2 align-middle" data-icon="radar">radar</span>
+                        Go to Scanner
+                    </button>
+</div>
+<!-- Loading State -->
+<div class="glass-panel rounded-xl p-10 text-center hidden" id="loading-state">
+<span class="material-symbols-outlined text-4xl text-primary-fixed animate-pulse mb-4 inline-block">history</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Loading scan record...</h2>
+<p class="font-body-md text-body-md text-on-surface-variant" id="loading-state-msg">Fetching stored scan from the database.</p>
+</div>
+<!-- Error State -->
+<div class="glass-panel rounded-xl p-10 text-center hidden" id="error-state">
+<span class="material-symbols-outlined text-4xl text-error mb-4 inline-block">error</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Could not load scan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6" id="error-state-msg">The stored scan record could not be loaded.</p>
+<button class="bg-primary-fixed text-on-primary-fixed font-label-sm px-8 py-4 rounded uppercase tracking-widest hover:bg-surface-tint transition-colors" id="error-state-retry">
+<span class="material-symbols-outlined mr-2 align-middle" data-icon="refresh">refresh</span>
+                        Retry
+                    </button>
+</div>
+<!-- Result Content -->
+<div class="hidden" id="result-content">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Confidence Score (Gauge) -->
+<div class="lg:col-span-4 glass-panel rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden threat-critical" id="result-gauge-panel">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest absolute top-6 left-6">Confidence Score</h2>
+<div class="relative w-48 h-48 mt-8 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-variant" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-error" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="282.7" stroke-dashoffset="282.7" stroke-width="8" id="gauge-circle"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-error" id="gauge-value">0<span class="text-2xl">%</span></span>
+<span class="font-label-sm text-label-sm text-error uppercase tracking-widest mt-1" id="gauge-label">[SAFE]</span>
+</div>
+</div>
+<div class="mt-6 text-center">
+<p class="font-body-md text-body-md text-primary" id="gauge-narrative">Awaiting scan result</p>
+<p class="font-code-md text-code-md text-on-surface-variant mt-1 text-sm" id="gauge-note">—</p>
+</div>
+</div>
+<!-- Risk Assessment Summary -->
+<div class="lg:col-span-8 glass-panel rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Risk Assessment</h2>
+<span class="bg-error/20 text-error px-2 py-1 rounded font-code-md text-code-md text-xs border border-error/50" id="result-severity">SEVERITY: —</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary mb-6 leading-relaxed" id="result-summary">
+                        Awaiting scan result.
+                    </p>
+</div>
+<!-- Stats grid for URL scan -->
+<div class="grid grid-cols-3 gap-4 border-t border-surface-variant pt-4" id="url-stats">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Target URL</p>
+<p class="font-code-md text-code-md text-primary break-all" id="stat-1-value">—</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Model Probability</p>
+<p class="font-code-md text-code-md text-error flex items-center gap-2" id="stat-2-value"><span class="w-2 h-2 rounded-full bg-error" id="stat-2-dot"></span><span id="stat-2-text">—</span></p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Risk Score</p>
+<p class="font-code-md text-code-md text-primary" id="stat-3-value">—</p>
+</div>
+</div>
+<!-- Stats grid for email scan -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-surface-variant pt-4 hidden" id="email-stats">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Phishing Prob</p>
+<p class="font-code-md text-code-md text-primary" id="email-phish-prob">—</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">AI Prob <span class="text-tertiary-fixed-dim">(EXP)</span></p>
+<p class="font-code-md text-code-md text-primary" id="email-ai-prob">—</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Watermark <span class="text-tertiary-fixed-dim">(EXP)</span></p>
+<p class="font-code-md text-code-md text-primary" id="email-watermark">—</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">URLs Scanned</p>
+<p class="font-code-md text-code-md text-primary" id="email-urls-count">0</p>
+</div>
+</div>
+</div>
+<!-- ML Features Breakdown -->
+<div class="lg:col-span-7 glass-panel rounded-xl p-6">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-6">Contributing Factors</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4" id="ml-features-note">Top features that drove the verdict.</p>
+<div class="space-y-4" id="ml-features-list">
+<div class="hidden flex items-center justify-between p-3 bg-surface-container rounded border border-outline-variant hover:bg-surface-variant/50 transition-colors" id="ml-feature-template">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-part="feature-icon">insights</span>
+<div>
+<p class="font-body-md text-body-md text-primary" data-part="feature-name"></p>
+<p class="font-code-md text-code-md text-on-surface-variant text-sm" data-part="feature-value"></p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-error uppercase" data-part="feature-impact-label">Low Impact</span>
+<div class="w-24 h-1 bg-surface-variant mt-1 rounded-full overflow-hidden">
+<div class="w-[0%] h-full bg-error" data-part="feature-impact-bar"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Terminal Output -->
+<div class="lg:col-span-5 log-container rounded-xl p-4 border border-outline-variant flex flex-col relative">
+<div class="flex justify-between items-center mb-3 border-b border-surface-variant pb-2">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Model Inference Log</h2>
+<span class="w-2 h-2 bg-primary-fixed rounded-full animate-pulse shadow-[0_0_8px_rgba(95,251,214,0.8)]"></span>
+</div>
+<div class="flex-1 overflow-y-auto font-code-md text-xs text-on-surface-variant space-y-1" id="log-content">
+<p class="text-on-surface-variant">&gt; awaiting scan result...</p>
+</div>
+<div class="absolute bottom-4 left-4 right-4 h-8 bg-gradient-to-t from-surface-container-lowest to-transparent pointer-events-none"></div>
+</div>
+</div>
+<!-- Evidence Breakdown (email scans only) -->
+<div class="glass-panel rounded-xl p-6 mt-gutter hidden" id="evidence-section">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Evidence Breakdown</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Per-source evidence with confidence and validation status.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="evidence-grid"></div>
+</div>
+<!-- URL Results (email scans with URLs) -->
+<div class="glass-panel rounded-xl p-6 mt-gutter hidden" id="url-results-section">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">URL Scan Results</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Individual URL analysis results from the phishing URL classifier.</p>
+<div class="space-y-3" id="url-results-list"></div>
+</div>
+<!-- Extracted URL Features (URL scans only) -->
+<div class="glass-panel rounded-xl p-6 mt-gutter hidden" id="features-section">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Extracted URL Features</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">32 lexical features computed from the URL string.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="feature-grid">
+<div class="hidden flex items-center justify-between p-3 bg-surface-container rounded border border-outline-variant" id="feature-template">
+<span class="font-code-md text-code-md text-on-surface-variant" data-part="feature-key"></span>
+<span class="font-code-md text-code-md text-primary" data-part="feature-val"></span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+(function () {
+    var GAUGE_CIRCUMFERENCE = 282.7;
+    var STORAGE_KEY_URL = "lastScanResult";
+    var STORAGE_KEY_EMAIL = "lastEmailScanResult";
+    var store = null;
+    var isEmailScan = false;
+
+    function $(id) { return document.getElementById(id); }
+    function setText(id, text) { $(id).textContent = text; }
+
+    function formatNumber(v) {
+        var n = Number(v);
+        if (!isFinite(n)) return String(v);
+        if (Number.isInteger(n)) return String(n);
+        return n.toFixed(4);
+    }
+    function impactLevel(mag) {
+        if (mag >= 0.1) return "High Impact";
+        if (mag >= 0.01) return "Medium Impact";
+        return "Low Impact";
+    }
+
+    function showEmptyState() {
+        $("empty-state").classList.remove("hidden");
+        $("loading-state").classList.add("hidden");
+        $("error-state").classList.add("hidden");
+        $("result-content").classList.add("hidden");
+    }
+    function showLoadingState(msg) {
+        $("loading-state").classList.remove("hidden");
+        $("empty-state").classList.add("hidden");
+        $("error-state").classList.add("hidden");
+        $("result-content").classList.add("hidden");
+        $("loading-state-msg").textContent = msg || "Fetching stored scan from the database.";
+    }
+    function showErrorState(msg) {
+        $("error-state").classList.remove("hidden");
+        $("loading-state").classList.add("hidden");
+        $("empty-state").classList.add("hidden");
+        $("result-content").classList.add("hidden");
+        $("error-state-msg").textContent = msg || "Could not load scan record.";
+    }
+
+    function buildLog(scannedAt, result, meta) {
+        var container = $("log-content");
+        container.innerHTML = "";
+        var t = new Date(scannedAt);
+        var stamp = isNaN(t.getTime())
+            ? new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})
+            : t.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+        var lines = [];
+        if (meta && meta.fromHistory) {
+            lines.push({text:"["+stamp+"] LOADED STORED SCAN RECORD #"+meta.scanId});
+            if (meta.emailScan) {
+                lines.push({text:"Email scan loaded from database."});
+                var r = result;
+                lines.push({text:"Prediction: "+r.email_prediction+" | Risk: "+r.risk_score+"/100 ("+r.risk_level+")", error:r.email_prediction==="PHISH"});
+                if (r.phishing_probability!=null) lines.push({text:"Phishing probability: "+r.phishing_probability.toFixed(4)});
+                if (r.ai_probability!=null) lines.push({text:"AI probability (experimental): "+r.ai_probability.toFixed(4)});
+            } else {
+                lines.push({text:"Loaded from local SQLite history."});
+                lines.push({text:"Model inference -> "+result.prediction+" ("+(Number(result.probability)||0).toFixed(4)+")", error:result.prediction==="PHISH"});
+                lines.push({text:"Risk score: "+result.risk_score+" / 100 ("+result.risk_level+")"});
+                lines.push({text:(result.explanation?result.explanation.length:0)+" feature explanation(s) (SHAP, stored)."});
+            }
+        } else if (isEmailScan) {
+            lines.push({text:"["+stamp+"] EMAIL SCAN INITIATED"});
+            if (meta && meta.sender) lines.push({text:"From: "+meta.sender});
+            if (meta && meta.subject) lines.push({text:"Subject: "+meta.subject});
+            lines.push({text:"POST "+API_BASE_URL+"/api/email/scan"});
+            lines.push({text:"API response received (HTTP 200)."});
+            var r = result;
+            lines.push({text:"Prediction: "+r.email_prediction+" | Risk: "+r.risk_score+"/100 ("+r.risk_level+")", error:r.email_prediction==="PHISH"});
+            if (r.phishing_probability!=null) lines.push({text:"Phishing classifier: "+r.phishing_probability.toFixed(4)});
+            if (r.ai_probability!=null) lines.push({text:"AI classifier (experimental): "+r.ai_probability.toFixed(4)});
+            lines.push({text:"URLs analyzed: "+(r.url_results?r.url_results.length:0)});
+            var ev = r.evidence_breakdown;
+            var evCount = (ev?((ev.phishing_evidence||[]).length+(ev.url_evidence||[]).length+(ev.ai_generation_evidence||[]).length+(ev.watermark_evidence||[]).length):0);
+            lines.push({text:evCount+" evidence item(s) across all sources."});
+        } else {
+            lines.push({text:"["+stamp+"] SCAN INITIATED: "+store.url});
+            lines.push({text:"POST "+API_BASE_URL+"/api/scan"});
+            lines.push({text:"API response received (HTTP 200)."});
+            lines.push({text:"Extracted 32 lexical features."});
+            lines.push({text:"Model inference -> "+result.prediction+" ("+(Number(result.probability)||0).toFixed(4)+")", error:result.prediction==="PHISH"});
+            lines.push({text:"Risk score: "+result.risk_score+" / 100 ("+result.risk_level+")"});
+            lines.push({text:(result.explanation?result.explanation.length:0)+" feature explanation(s) computed (SHAP)."});
+        }
+        lines.forEach(function (line) {
+            var p = document.createElement("p");
+            p.textContent = "> " + line.text;
+            if (line.error) p.classList.add("text-error");
+            container.appendChild(p);
+        });
+        var cursor = document.createElement("p");
+        cursor.className = "text-primary-fixed animate-pulse";
+        cursor.textContent = "_";
+        container.appendChild(cursor);
+    }
+
+    function renderResult(data) {
+        var result = data.result;
+        var scannedAt = data.scannedAt;
+
+        $("result-content").classList.remove("hidden");
+        $("empty-state").classList.add("hidden");
+        $("loading-state").classList.add("hidden");
+        $("error-state").classList.add("hidden");
+
+        var phish;
+        var probability;
+        if (isEmailScan) {
+            phish = result.email_prediction === "PHISH";
+            probability = Number(result.phishing_probability) || 0;
+        } else {
+            phish = result.prediction === "PHISH";
+            probability = Number(result.probability) || 0;
+        }
+        var pct = Math.round(probability * 100);
+
+        if (isEmailScan) {
+            setText("result-page-title", "Hybrid Email Scan Result");
+            var fb = $("result-framework-badge");
+            if (fb) fb.classList.remove("hidden");
+            setText("result-target-label", "Subject:");
+            setText("result-url", data.subject || "(no subject)");
+            $("email-stats").classList.remove("hidden");
+            $("url-stats").classList.add("hidden");
+            setText("email-phish-prob", result.phishing_probability != null ? result.phishing_probability.toFixed(4) : "—");
+            setText("email-ai-prob", result.ai_probability != null ? result.ai_probability.toFixed(4) : "—");
+            setText("email-watermark", result.watermark_detected ? "Detected (" + (result.watermark_confidence*100).toFixed(0) + "%)" : "Not detected");
+            setText("email-urls-count", String(result.url_results ? result.url_results.length : 0));
+        } else {
+            setText("result-page-title", "URL Scan Result");
+            var fb = $("result-framework-badge");
+            if (fb) fb.classList.add("hidden");
+            setText("result-target-label", "Target:");
+            setText("result-url", data.url || "—");
+            $("email-stats").classList.add("hidden");
+            $("url-stats").classList.remove("hidden");
+        }
+
+        setText("result-time", scannedAt ? new Date(scannedAt).toLocaleString() : "now");
+
+        var accent = phish ? "text-error" : "text-primary-fixed";
+        var gaugePanel = $("result-gauge-panel");
+        gaugePanel.classList.remove("threat-critical");
+        gaugePanel.classList.add(phish ? "threat-critical" : "threat-safe");
+
+        var gaugeCircle = $("gauge-circle");
+        gaugeCircle.classList.remove("text-error", "text-primary-fixed");
+        gaugeCircle.classList.add(accent);
+        gaugeCircle.setAttribute("stroke-dashoffset", String(GAUGE_CIRCUMFERENCE * (1 - probability)));
+
+        var gaugeValue = $("gauge-value");
+        gaugeValue.classList.remove("text-error", "text-primary-fixed");
+        gaugeValue.classList.add(accent);
+        gaugeValue.firstChild.nodeValue = pct;
+
+        var gaugeLabel = $("gauge-label");
+        gaugeLabel.classList.remove("text-error", "text-primary-fixed");
+        gaugeLabel.classList.add(accent);
+        gaugeLabel.textContent = phish ? "[PHISH]" : "[SAFE]";
+
+        setText("gauge-narrative", phish ? "Phishing Threat Detected" : "No Threat Detected");
+        setText("gauge-note", "Phishing probability " + probability.toFixed(4) + " (" + (probability * 100).toFixed(1) + "%).");
+
+        var levelClasses = {
+            CRITICAL: "bg-error/20 text-error border-error/50",
+            HIGH: "bg-error/10 text-error border-error/30",
+            MEDIUM: "bg-surface-container-highest text-on-surface border-outline-variant",
+            LOW: "bg-primary-fixed/10 text-primary-fixed-dim border-primary-fixed/30",
+        };
+        var severity = $("result-severity");
+        severity.className = "px-2 py-1 rounded font-code-md text-code-md text-xs border " + (levelClasses[result.risk_level] || levelClasses.MEDIUM);
+        setText("result-severity", "SEVERITY: " + result.risk_level);
+
+        var pctText = (probability * 100).toFixed(1);
+        setText("result-summary", phish
+            ? "The model classified this as PHISH with " + pctText + "% phishing probability. Risk score: " + result.risk_score + "/100 (" + result.risk_level + ")."
+            : "The model classified this as SAFE with a phishing probability of " + pctText + "%. Risk score: " + result.risk_score + "/100 (" + result.risk_level + ").");
+
+        setText("stat-1-value", isEmailScan ? (data.subject || "—") : (data.url || "—"));
+        var stat2 = $("stat-2-value");
+        stat2.classList.remove("text-error", "text-primary-fixed");
+        stat2.classList.add(phish ? "text-error" : "text-primary-fixed");
+        setText("stat-2-text", pctText + "%");
+        var dot = $("stat-2-dot");
+        dot.classList.remove("bg-error", "bg-primary-fixed");
+        dot.classList.add(phish ? "bg-error" : "bg-primary-fixed");
+        setText("stat-3-value", result.risk_score + " / 100");
+
+        var explanations = Array.isArray(result.explanation) ? result.explanation : [];
+        var list = $("ml-features-list");
+        var template = $("ml-feature-template");
+        list.innerHTML = "";
+        if (explanations.length === 0) {
+            var note = document.createElement("p");
+            note.className = "font-body-md text-body-md text-on-surface-variant";
+            note.textContent = "No per-feature explanation was returned for this scan.";
+            list.appendChild(note);
+        } else {
+            var maxAbs = Math.max.apply(null, explanations.map(function(e){return Math.abs(Number(e.impact)||0);})) || 1;
+            explanations.forEach(function (item) {
+                var row = template.cloneNode(true);
+                row.classList.remove("hidden");
+                var icon = row.querySelector('[data-part="feature-icon"]');
+                var impactColor = item.direction === "increases_phishing" ? "text-error" : "text-primary-fixed-dim";
+                icon.textContent = "insights";
+                icon.className = "material-symbols-outlined " + impactColor;
+                row.querySelector('[data-part="feature-name"]').textContent = item.feature;
+                row.querySelector('[data-part="feature-value"]').textContent =
+                    "value: " + formatNumber(item.value) + " | impact: " + (Number(item.impact)>=0?"+":"") + formatNumber(item.impact);
+                var label = row.querySelector('[data-part="feature-impact-label"]');
+                label.textContent = impactLevel(Math.abs(Number(item.impact)||0));
+                label.className = "font-label-sm text-label-sm uppercase " + impactColor;
+                var bar = row.querySelector('[data-part="feature-impact-bar"]');
+                bar.className = "h-full " + impactColor;
+                bar.style.width = Math.max(4, Math.round(Math.abs(Number(item.impact)||0)/maxAbs*100)) + "%";
+                list.appendChild(row);
+            });
+        }
+        setText("ml-features-note", "Contributing factors (" + explanations.length + ") — why the model reached this verdict.");
+
+        var resultIcon = $("result-icon");
+        resultIcon.textContent = phish ? "warning" : "verified_user";
+        resultIcon.className = "material-symbols-outlined " + accent;
+
+        buildLog(scannedAt, result, store.meta);
+
+        if (isEmailScan && result.evidence_breakdown) {
+            renderEvidence(result.evidence_breakdown);
+        }
+        if (isEmailScan && result.url_results && result.url_results.length > 0) {
+            renderUrlResults(result.url_results);
+        }
+
+        if (!isEmailScan && result.features) {
+            $("features-section").classList.remove("hidden");
+            var grid = $("feature-grid");
+            var featureTemplate = $("feature-template");
+            grid.innerHTML = "";
+            Object.keys(result.features).forEach(function (key) {
+                var cell = featureTemplate.cloneNode(true);
+                cell.classList.remove("hidden");
+                cell.querySelector('[data-part="feature-key"]').textContent = key;
+                cell.querySelector('[data-part="feature-val"]').textContent = formatNumber(result.features[key]);
+                grid.appendChild(cell);
+            });
+        }
+    }
+
+    function renderEvidence(evidence) {
+        var section = $("evidence-section");
+        section.classList.remove("hidden");
+        var grid = $("evidence-grid");
+        grid.innerHTML = "";
+
+        var sources = [
+            {key:"phishing_evidence", label:"Phishing Classifier", statusLabel:"VALIDATED", statusColor:"bg-primary-fixed/20 text-primary-fixed border-primary-fixed/30"},
+            {key:"url_evidence", label:"URL Scanner", statusLabel:"VALIDATED", statusColor:"bg-primary-fixed/20 text-primary-fixed border-primary-fixed/30"},
+            {key:"ai_generation_evidence", label:"AI Classifier", statusLabel:"EXPERIMENTAL", statusColor:"bg-tertiary-fixed-dim/20 text-tertiary-fixed-dim border-tertiary-fixed-dim/30"},
+            {key:"watermark_evidence", label:"Watermark Detector", statusLabel:"EXPERIMENTAL", statusColor:"bg-tertiary-fixed-dim/20 text-tertiary-fixed-dim border-tertiary-fixed-dim/30"},
+        ];
+
+        sources.forEach(function (src) {
+            var items = evidence[src.key] || [];
+            var card = document.createElement("div");
+            card.className = "bg-surface-container rounded border border-outline-variant p-4";
+            card.innerHTML =
+                '<div class="flex justify-between items-center mb-3">' +
+                    '<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">' + src.label + '</span>' +
+                    '<span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + src.statusColor + '">' + src.statusLabel + '</span>' +
+                '</div>';
+            if (items.length === 0) {
+                var empty = document.createElement("p");
+                empty.className = "font-body-md text-body-md text-on-surface-variant text-sm italic";
+                empty.textContent = "No signals from this source.";
+                card.appendChild(empty);
+            } else {
+                items.forEach(function (item) {
+                    var row = document.createElement("div");
+                    row.className = "flex items-center justify-between py-2 border-b border-outline-variant/30 last:border-0";
+                    var contribColor = item.contribution > 0 ? "text-error" : "text-primary-fixed";
+                    row.innerHTML =
+                        '<div class="flex-1">' +
+                            '<p class="font-body-md text-body-md text-primary text-sm">' + item.feature + '</p>' +
+                            '<p class="font-code-md text-xs text-on-surface-variant">' + formatNumber(item.value) + ' (conf: ' + (item.confidence*100).toFixed(0) + '%)</p>' +
+                        '</div>' +
+                        '<span class="font-code-md text-code-md text-sm ' + contribColor + '">' + (item.contribution>=0?"+":"") + formatNumber(item.contribution) + '</span>';
+                    card.appendChild(row);
+                });
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    function renderUrlResults(urlResults) {
+        var section = $("url-results-section");
+        section.classList.remove("hidden");
+        var list = $("url-results-list");
+        list.innerHTML = "";
+        urlResults.forEach(function (r) {
+            var isPhish = r.prediction === "PHISH";
+            var row = document.createElement("div");
+            row.className = "flex items-center justify-between p-3 bg-surface-container rounded border border-outline-variant";
+            var verdictColor = isPhish ? "text-error" : "text-primary-fixed";
+            var verdictBg = isPhish ? "bg-error/20" : "bg-primary-fixed/10";
+            row.innerHTML =
+                '<div class="flex items-center gap-3 flex-1 min-w-0">' +
+                    '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase ' + verdictBg + ' ' + verdictColor + '">' + r.prediction + '</span>' +
+                    '<span class="font-code-md text-code-md text-primary truncate">' + r.url + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-3 ml-4">' +
+                    '<span class="font-code-md text-code-md text-on-surface-variant">' + (r.probability*100).toFixed(1) + '%</span>' +
+                    '<span class="font-code-md text-code-md text-on-surface-variant">Risk: ' + r.risk_score + '</span>' +
+                '</div>';
+            list.appendChild(row);
+        });
+    }
+
+    function loadFromHistory(scanId) {
+        showLoadingState();
+        fetch(API_BASE_URL + "/api/history/" + encodeURIComponent(scanId))
+            .then(function (r) {
+                return r.json().then(function (data) {
+                    if (!r.ok) throw new Error(data && data.detail ? data.detail : "HTTP " + r.status);
+                    return data;
+                });
+            })
+            .then(function (record) {
+                if (!record || typeof record.prediction !== "string") throw new Error("Unexpected response format.");
+                store = {
+                    url: record.url,
+                    scannedAt: record.created_at,
+                    result: {
+                        prediction: record.prediction,
+                        probability: Number(record.probability) || 0,
+                        risk_score: record.risk_score,
+                        risk_level: record.risk_level,
+                        features: record.features || {},
+                        explanation: Array.isArray(record.explanation) ? record.explanation : [],
+                    },
+                    meta: { fromHistory: true, scanId: record.id },
+                };
+                isEmailScan = false;
+                renderResult(store);
+            })
+            .catch(function (err) {
+                showErrorState(err instanceof TypeError ? "Could not reach the API." : (err.message || "Failed to load scan record."));
+            });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var scanIdParam = params.get("id");
+
+    if (scanIdParam) {
+        loadFromHistory(scanIdParam);
+    } else {
+        try {
+            var rawEmail = sessionStorage.getItem(STORAGE_KEY_EMAIL);
+            var rawUrl = sessionStorage.getItem(STORAGE_KEY_URL);
+            if (rawEmail) {
+                store = JSON.parse(rawEmail);
+                isEmailScan = true;
+            } else if (rawUrl) {
+                store = JSON.parse(rawUrl);
+                isEmailScan = false;
+            }
+        } catch (e) { store = null; }
+
+        if (!store || !store.result) {
+            showEmptyState();
+        } else {
+            renderResult(store);
+        }
+    }
+
+    var errorRetry = $("error-state-retry");
+    if (errorRetry) {
+        errorRetry.addEventListener("click", function () {
+            if (scanIdParam) loadFromHistory(scanIdParam);
+            else window.location.reload();
+        });
+    }
+
+    var exportButton = $("export-button");
+    if (exportButton) {
+        exportButton.addEventListener("click", function () {
+            if (!store) return;
+            var blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "phish-mark-scan-report.json";
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        });
+    }
+})();
+</script>
+</body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics - Phish-Mark-ML</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<script src="js/config.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="flex h-screen overflow-hidden antialiased font-body-md text-body-md">
+<!-- SideNavBar -->
+<nav aria-label="Sidebar Navigation" class="hidden md:flex bg-surface-container-lowest text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest docked left-0 h-full w-64 border-r border-outline-variant flat no shadows fixed left-0 top-16 bottom-0 flex flex-col py-4 z-40">
+<div class="px-gutter mb-8 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-primary-fixed text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+<div>
+<div class="font-code-md text-code-md text-primary-fixed font-bold tracking-normal">PHISH-MARK-ML</div>
+<div class="text-[10px] text-on-surface-variant opacity-70 normal-case tracking-normal">Precision Security</div>
+</div>
+</div>
+<button class="mt-4 w-full border border-primary-fixed text-primary-fixed px-4 py-2 rounded uppercase font-code-md hover:bg-primary-fixed/10 transition-colors" onclick="window.location.href='scanner.html'">Scan New URL</button>
+</div>
+<ul class="flex-1 flex flex-col gap-1 px-2 overflow-y-auto">
+<li><a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="dashboard.html"><span aria-hidden="true" class="material-symbols-outlined">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="scanner.html"><span aria-hidden="true" class="material-symbols-outlined">security</span>Scanner</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="history.html"><span aria-hidden="true" class="material-symbols-outlined">history</span>History</a></li>
+<li><a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded bg-secondary-container text-on-secondary-container border-l-4 border-primary-fixed pointer-events-none" href="analytics.html"><span aria-hidden="true" class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">insights</span>Analytics</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="model-performance.html"><span aria-hidden="true" class="material-symbols-outlined">query_stats</span>Model Performance</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="admin.html"><span aria-hidden="true" class="material-symbols-outlined">admin_panel_settings</span>Admin</a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="help.html"><span aria-hidden="true" class="material-symbols-outlined">help</span>Help</a></li>
+</ul>
+<div class="px-2 mt-auto pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all duration-200 hover:translate-x-1" href="logout.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Logout</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 relative overflow-y-auto bg-surface flex flex-col">
+<header class="h-16 flex items-center justify-between px-margin-desktop border-b border-outline-variant/30 sticky top-0 bg-surface/80 backdrop-blur-md z-30">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Global Threat Analytics</h1>
+</header>
+<div class="p-margin-desktop flex-1 flex flex-col gap-gutter">
+<!-- Live scan stats from API -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="live-stats">
+<div class="glass-card metric-glow p-4 flex flex-col justify-between h-32 relative overflow-hidden group">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Total URL Scans (DB)</span>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-primary" id="stat-total">—</span>
+</div>
+</div>
+<div class="glass-card metric-glow p-4 flex flex-col justify-between h-32 relative overflow-hidden group">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Phishing Detected</span>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-error" id="stat-phish">—</span>
+</div>
+</div>
+<div class="glass-card p-4 flex flex-col justify-between h-32 relative overflow-hidden">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Safe Scans</span>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-primary" id="stat-safe">—</span>
+</div>
+</div>
+</div>
+<!-- Placeholder for future analytics -->
+<div class="glass-card p-8 rounded-lg flex flex-col items-center justify-center min-h-[300px] text-center border-dashed border-2 border-outline-variant/50">
+<span class="material-symbols-outlined text-4xl text-outline mb-4 inline-block">insights</span>
+<h2 class="font-headline-md text-headline-md text-on-surface-variant mb-2">Live Analytics Not Available</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+This page will display real-time threat analytics when additional backend endpoints are implemented.
+Currently, scan history is available on the <a href="history.html" class="text-primary-fixed hover:underline">History</a> page and model metrics on the <a href="model-performance.html" class="text-primary-fixed hover:underline">Model Performance</a> page.
+</p>
+</div>
+</div>
+<footer class="mt-8 py-4 border-t border-outline-variant/30 flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm px-margin-desktop">
+<span>&copy; 2024 Phish-Mark-ML. Encrypted &amp; Secure.</span>
+</footer>
+</main>
+<script>
+(function () {
+    fetch(API_BASE_URL + "/api/history?limit=100")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            var scans = Array.isArray(data.scans) ? data.scans : [];
+            var phishCount = scans.filter(function(s){return s.prediction==="PHISH";}).length;
+            document.getElementById("stat-total").textContent = scans.length;
+            document.getElementById("stat-phish").textContent = phishCount;
+            document.getElementById("stat-safe").textContent = scans.length - phishCount;
+        })
+        .catch(function () {});
+})();
+</script>
+</body></html>
